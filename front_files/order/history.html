@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>発注一覧 - お店みえーる</title>
+    <!-- Removed Alpine.js -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+
+        .customize-scrollbar::-webkit-scrollbar {
+            width: 4px;
+        }
+
+        .customize-scrollbar::-webkit-scrollbar-track {
+            background: transparent;
+        }
+
+        .customize-scrollbar::-webkit-scrollbar-thumb {
+            background: #e2e8f0;
+            border-radius: 10px;
+        }
+
+        .customize-scrollbar::-webkit-scrollbar-thumb:hover {
+            background: #cbd5e1;
+        }
+    </style>
+</head>
+
+<body class="bg-gray-50 h-screen overflow-hidden antialiased">
+    <div class="flex h-screen">
+        <!-- Sidebar -->
+        <div id="sidebar"
+            class="bg-white border-r border-gray-200 h-full flex flex-col transition-all duration-300 ease-in-out relative z-[60] w-72">
+            <button id="sidebar-toggle"
+                class="absolute -right-3 top-12 z-[70] h-7 w-7 rounded-full border border-gray-200 bg-white text-gray-500 shadow flex items-center justify-center hover:text-gray-700 focus:outline-none">
+                <i id="sidebar-icon" class="fas fa-chevron-left text-[12px]"></i>
+            </button>
+            <div
+                class="sticky top-0 z-20 flex items-center gap-2 border-b border-gray-100 bg-white/95 px-3 py-3 backdrop-blur">
+                <div id="sidebar-header" class="flex items-center gap-2">
+                    <div class="grid h-9 w-9 place-items-center rounded-xl bg-emerald-600 text-white shadow-sm">
+                        <i class="fas fa-store"></i>
+                    </div>
+                    <div class="min-w-0 sidebar-text">
+                        <div class="truncate text-sm font-semibold leading-5 text-emerald-600">お店みえーる</div>
+                        <div class="text-xs text-gray-400">Dashboard</div>
+                    </div>
+                </div>
+            </div>
+            <nav class="flex-1 overflow-y-auto px-2 py-2">
+                <ul id="sidebar-menu" class="space-y-1">
+                    <!-- Menu Items injected by sidebar.js -->
+                </ul>
+            </nav>
+            <div class="border-t border-gray-100 px-3 py-3 text-center text-[11px] text-gray-400 sidebar-text">© 2025
+                お店みえーる</div>
+        </div>
+
+        <!-- Main Content -->
+        <div class="flex min-h-0 flex-1 flex-col overflow-hidden">
+            <header class="h-16 border-b bg-white flex items-center justify-between px-4 shadow-sm z-10">
+                <div class="flex items-center gap-4">
+                    <h2 class="text-lg font-medium text-gray-800">株式会社XXX</h2>
+                </div>
+                <div class="flex items-center gap-4">
+                    <div class="relative">
+                        <button id="user-menu-btn"
+                            class="flex items-center gap-3 outline-none hover:bg-gray-50 p-2 rounded-lg transition">
+                            <div class="text-xs text-right hidden sm:block">
+                                <p class="font-medium text-gray-700">佐藤一郎</p>
+                                <p class="text-gray-500">東京店 店長</p>
+                            </div>
+                            <div
+                                class="w-9 h-9 bg-emerald-100 text-emerald-600 rounded-full flex items-center justify-center border border-emerald-200">
+                                <i class="fas fa-user text-sm"></i>
+                            </div>
+                        </button>
+                    </div>
+                </div>
+            </header>
+
+            <main class="min-h-0 flex-1 overflow-y-auto bg-gray-50 p-4 sm:p-6 lg:p-8">
+                <div class="container mx-auto space-y-6">
+
+                    <!-- Search Filters -->
+                    <div class="bg-white rounded-lg shadow-sm border border-gray-200 p-6">
+                        <h2 class="text-lg font-semibold text-gray-900 mb-4">検索条件</h2>
+
+                        <!-- Filter Rows -->
+                        <div class="grid gap-4 md:grid-cols-12 mb-4">
+                            <!-- Date Field -->
+                            <div class="md:col-span-3">
+                                <label class="block text-sm font-medium text-gray-700 mb-1">対象日区分</label>
+                                <select id="filter-date-type"
+                                    class="w-full rounded-md border border-gray-300 bg-white px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500 transition">
+                                    <option value="">選択してください</option>
+                                    <option value="created_at">発注日時</option>
+                                    <option value="delivery_date">納品日</option>
+                                </select>
+                            </div>
+                            <!-- Date Range -->
+                            <div class="md:col-span-6">
+                                <label class="block text-sm font-medium text-gray-700 mb-1">期間</label>
+                                <div class="flex items-center gap-2">
+                                    <input type="date" id="filter-start-date"
+                                        class="w-full rounded-md border border-gray-300 px-3 py-2 text-sm focus:ring-emerald-500">
+                                    <span class="text-gray-500">~</span>
+                                    <input type="date" id="filter-end-date"
+                                        class="w-full rounded-md border border-gray-300 px-3 py-2 text-sm focus:ring-emerald-500">
+                                </div </div>
+                                <!-- Status -->
+                                <div class="md:col-span-3">
+                                    <label class="block text-sm font-medium text-gray-700 mb-1">ステータス</label>
+                                    <select id="filter-status"
+                                        class="w-full rounded-md border border-gray-300 bg-white px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500 transition">
+                                        <option value="">全て</option>
+                                        <option value="pending">承認待ち</option>
+                                        <option value="approved">承認済み</option>
+                                        <option value="rejected">否認</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="grid gap-4 md:grid-cols-12 mb-6">
+                                <!-- Store -->
+                                <div class="md:col-span-4">
+                                    <label class="block text-sm font-medium text-gray-700 mb-1">店舗</label>
+                                    <input type="text" id="filter-store" placeholder="店舗名を入力"
+                                        class="w-full rounded-md border border-gray-300 px-3 py-2 text-sm focus:ring-emerald-500">
+                                </div>
+                                <!-- Keyword -->
+                                <div class="md:col-span-8">
+                                    <label class="block text-sm font-medium text-gray-700 mb-1">フリーワード</label>
+                                    <div class="relative">
+                                        <i
+                                            class="fas fa-search absolute left-3 top-1/2 -translate-y-1/2 text-gray-400"></i>
+                                        <input type="text" id="filter-keyword" placeholder="注文番号、商品名など"
+                                            class="w-full rounded-md border border-gray-300 pl-10 pr-3 py-2 text-sm focus:ring-emerald-500">
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Actions -->
+                            <div class="flex justify-center gap-3 border-t border-gray-100 pt-4">
+                                <button id="clear-btn"
+                                    class="px-4 py-2 bg-gray-100 text-gray-700 rounded-md hover:bg-gray-200 transition text-sm font-medium flex items-center gap-2">
+                                    <i class="fas fa-eraser"></i> クリア
+                                </button>
+                                <button id="search-btn"
+                                    class="px-6 py-2 bg-emerald-600 text-white rounded-md hover:bg-emerald-700 transition text-sm font-medium flex items-center gap-2 shadow-sm">
+                                    <i class="fas fa-search"></i> 検索
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Order List -->
+                        <div class="bg-white rounded-lg shadow-sm border border-gray-200 overflow-hidden">
+                            <div class="p-4 border-b border-gray-200 flex justify-between items-center bg-gray-50/50">
+                                <h3 class="text-base font-semibold text-gray-800">発注履歴一覧</h3>
+                                <button id="csv-btn"
+                                    class="text-sm text-emerald-600 hover:text-emerald-700 font-medium flex items-center gap-1">
+                                    <i class="fas fa-file-csv"></i> CSVダウンロード
+                                </button>
+                            </div>
+                            <div class="overflow-x-auto">
+                                <table class="min-w-full divide-y divide-gray-200">
+                                    <thead class="bg-gray-50">
+                                        <tr>
+                                            <th scope="col"
+                                                class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                                                注文番号</th>
+                                            <th scope="col"
+                                                class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                                                店舗</th>
+                                            <th scope="col"
+                                                class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                                                発注日</th>
+                                            <th scope="col"
+                                                class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                                                納品予定日</th>
+                                            <th scope="col"
+                                                class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                                                合計金額 (税抜)</th>
+                                            <th scope="col"
+                                                class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                                                ステータス</th>
+                                            <th scope="col" class="relative px-6 py-3"><span class="sr-only">詳細</span>
+                                            </th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="order-table-body" class="bg-white divide-y divide-gray-200">
+                                        <!-- Rows injected by JS -->
+                                    </tbody>
+                                </table>
+                            </div>
+                            <!-- Pagination -->
+                            <div class="px-6 py-4 border-t border-gray-200 flex items-center justify-between">
+                                <div class="text-sm text-gray-500">
+                                    全 <span class="font-medium">128</span> 件中 <span class="font-medium">1</span> - <span
+                                        class="font-medium">10</span> 件を表示
+                                </div>
+                                <div class="flex gap-1">
+                                    <button
+                                        class="px-3 py-1 border border-gray-300 rounded-md text-sm hover:bg-gray-50 disabled:opacity-50"
+                                        disabled>前へ</button>
+                                    <button
+                                        class="px-3 py-1 bg-emerald-600 text-white border border-emerald-600 rounded-md text-sm">1</button>
+                                    <button
+                                        class="px-3 py-1 border border-gray-300 rounded-md text-sm hover:bg-gray-50">2</button>
+                                    <button
+                                        class="px-3 py-1 border border-gray-300 rounded-md text-sm hover:bg-gray-50">3</button>
+                                    <button
+                                        class="px-3 py-1 border border-gray-300 rounded-md text-sm hover:bg-gray-50">次へ</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+            </main>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="../js/sidebar.js"></script>
+    <script src="../js/order_history.js"></script>
+</body>
+
+</html>

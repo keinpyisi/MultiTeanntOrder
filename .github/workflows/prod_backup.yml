@@ -1,0 +1,71 @@
+name: production_server_backup_only
+
+on:
+  workflow_dispatch:
+    inputs:
+      ci_env:
+        description: "Environment toggle (gha = no proxy, act = use SOCKS proxy)"
+        required: true
+        default: "gha"
+        type: choice
+        options: [gha, act]
+
+jobs:
+  backup:
+    runs-on: ubuntu-22.04
+    defaults:
+      run:
+        shell: bash
+    #act -j backup --secret-file .github/workflows/.secrets.prod -s INPUT_CI_ENV=act
+    env:
+      CI_ENV: ${{ inputs.ci_env }}
+      SSH_CONFIG_FILE: "/root/.ssh/config"
+      PROXY_HOST: ${{ secrets.PROXY_HOST }}
+      PROXY_PORT: ${{ secrets.PROXY_PORT }}
+      DB_HOST: ${{ secrets.DB_HOST }}
+      DB_PORT: ${{ secrets.DB_PORT }}
+      DB_DATABASE: ${{ secrets.DB_DATABASE }}
+      DB_USERNAME: ${{ secrets.DB_USERNAME }}
+      DB_PASSWORD: ${{ secrets.DB_PASSWORD }}
+      SFTP_HOST: ${{ secrets.SFTP_HOST }}
+      SFTP_USER: ${{ secrets.SFTP_USER }}
+      SFTP_PASS: ${{ secrets.SFTP_PASS }}
+      SUDO_PASS: ${{ secrets.SUDO_PASS }}
+
+    steps:
+      - name: Install SSH tools
+        run: |
+          sudo apt-get update -y
+          sudo apt-get install -y --no-install-recommends openssh-client sshpass netcat-openbsd
+
+      - name: Prepare SSH config for SOCKS5
+        run: |
+          mkdir -p "$(dirname "${SSH_CONFIG_FILE}")"
+          if [[ -n "${PROXY_HOST}" ]]; then
+            printf 'Host remote_through_socks\n  HostName %s\n  User %s\n  Port 22\n  ProxyCommand nc -X 5 -x %s:%s %%h %%p\n  StrictHostKeyChecking no\n  UserKnownHostsFile /dev/null\n  PreferredAuthentications password,keyboard-interactive\n  PubkeyAuthentication no\n' \
+              "${SFTP_HOST}" "${SFTP_USER}" "${PROXY_HOST}" "${PROXY_PORT}" > "${SSH_CONFIG_FILE}"
+          else
+            printf 'Host remote_through_socks\n  HostName %s\n  User %s\n  Port 22\n  StrictHostKeyChecking no\n  UserKnownHostsFile /dev/null\n  PreferredAuthentications password,keyboard-interactive\n  PubkeyAuthentication no\n' \
+              "${SFTP_HOST}" "${SFTP_USER}" > "${SSH_CONFIG_FILE}"
+          fi
+          chmod 600 "${SSH_CONFIG_FILE}"
+
+      - name: Backup existing /var/www/html (sudo tar)
+        run: |
+          sshpass -p "${SFTP_PASS}" ssh -F "${SSH_CONFIG_FILE}" remote_through_socks \
+            "echo '${SUDO_PASS}' | sudo -S mkdir -p /home/developer/backup && \
+             echo '${SUDO_PASS}' | sudo -S tar -czf /home/developer/backup/html_backup_\$(date +%Y%m%d_%H%M%S).tar.gz /var/www/html"
+
+      - name: Remote — create ~/.pgpass
+        run: |
+          sshpass -p "${SFTP_PASS}" ssh -F "${SSH_CONFIG_FILE}" remote_through_socks \
+            "printf '${DB_HOST}:${DB_PORT}:${DB_DATABASE}:${DB_USERNAME}:${DB_PASSWORD}\n' > /home/developer/.pgpass && chmod 600 /home/developer/.pgpass"
+
+      - name: Remote — pg_dump using ~/.pgpass
+        run: |
+          sshpass -p "${SFTP_PASS}" ssh -F "${SSH_CONFIG_FILE}" remote_through_socks \
+            "mkdir -p /home/developer/backup && pg_dump -h '${DB_HOST}' -p '${DB_PORT}' -U '${DB_USERNAME}' '${DB_DATABASE}' > /home/developer/backup/db_backup_\$(date +%Y%m%d_%H%M%S).sql"
+
+      - name: Remote — remove ~/.pgpass
+        run: |
+          sshpass -p "${SFTP_PASS}" ssh -F "${SSH_CONFIG_FILE}" remote_through_socks "rm -f /home/developer/.pgpass"

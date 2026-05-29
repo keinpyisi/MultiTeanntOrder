@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>お店みえーる - スーパーマーケット購買管理システム</title>
+    <!-- Removed Alpine.js -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+    </style>
+</head>
+
+<body class="bg-gray-50 h-screen overflow-hidden antialiased">
+    <div class="flex h-screen">
+        <!-- サイドバー -->
+        <div id="sidebar"
+            class="bg-white border-r border-gray-200 h-full flex flex-col transition-all duration-300 ease-in-out relative z-[60] w-72">
+            <button id="sidebar-toggle"
+                class="absolute -right-3 top-12 z-[70] h-7 w-7 rounded-full border border-gray-200 bg-white text-gray-500 shadow flex items-center justify-center hover:text-gray-700 focus:outline-none">
+                <i id="sidebar-icon" class="fas fa-chevron-left text-[12px]"></i>
+            </button>
+            <div
+                class="sticky top-0 z-20 flex items-center gap-2 border-b border-gray-100 bg-white/95 px-3 py-3 backdrop-blur">
+                <div id="sidebar-header" class="flex items-center gap-2">
+                    <div class="grid h-9 w-9 place-items-center rounded-xl bg-emerald-600 text-white shadow-sm">
+                        <i class="fas fa-store"></i>
+                    </div>
+                    <div class="min-w-0 sidebar-text">
+                        <div class="truncate text-sm font-semibold leading-5 text-emerald-600">お店みえーる</div>
+                        <div class="text-xs text-gray-400">Dashboard</div>
+                    </div>
+                </div>
+            </div>
+            <nav class="flex-1 overflow-y-auto px-2 py-2">
+                <ul id="sidebar-menu" class="space-y-1">
+                    <!-- Menu Items injected by sidebar.js -->
+                </ul>
+            </nav>
+            <div class="border-t border-gray-100 px-3 py-3 text-center text-[11px] text-gray-400 sidebar-text">© 2025
+                お店みえーる</div>
+        </div>
+
+        <!-- メインコンテンツ -->
+        <div class="flex min-h-0 flex-1 flex-col overflow-hidden">
+            <!-- ヘッダー -->
+            <header class="h-16 border-b bg-white flex items-center justify-between px-4 shadow-sm z-10">
+                <div class="flex items-center gap-4">
+                    <h2 class="text-lg font-medium text-gray-800">株式会社XXX</h2>
+                </div>
+                <div class="flex items-center gap-4">
+                    <div class="relative">
+                        <button id="user-menu-btn"
+                            class="flex items-center gap-3 outline-none hover:bg-gray-50 p-2 rounded-lg transition">
+                            <div class="text-xs text-right hidden sm:block">
+                                <p class="font-medium text-gray-700">佐藤一郎</p>
+                                <p class="text-gray-500">東京店 店長</p>
+                            </div>
+                            <div
+                                class="w-9 h-9 bg-emerald-100 text-emerald-600 rounded-full flex items-center justify-center border border-emerald-200">
+                                <i class="fas fa-user text-sm"></i>
+                            </div>
+                        </button>
+                    </div>
+                </div>
+            </header>
+
+            <!-- メインコンテンツエリア -->
+            <main class="flex-1 overflow-auto bg-gray-50 p-4 sm:p-6 lg:p-8">
+                <div class="container mx-auto space-y-6">
+                    <!-- ヘッダー -->
+                    <div>
+                        <h1 class="text-2xl font-bold tracking-tight">各種マスタ</h1>
+                        <p class="text-muted-foreground">システムで使用する各種マスタ情報を管理します</p>
+                    </div>
+
+                    <!-- マスタカード一覧 -->
+                    <div id="master-cards-list" class="grid gap-6 md:grid-cols-2 lg:grid-cols-4">
+                        <!-- JS will inject here -->
+                    </div>
+
+                    <!-- 最近の更新 -->
+                    <div class="bg-white rounded-lg shadow-sm border border-gray-200">
+                        <div class="p-6">
+                            <h2 class="text-lg font-semibold text-gray-800">最近の更新</h2>
+                            <p class="text-sm text-gray-500">各マスタの最近の更新履歴</p>
+                            <div id="recent-updates-list" class="mt-4 space-y-4">
+                                <!-- JS will inject here -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+    <script src="../js/sidebar.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const masterItems = [
+                { title: '店舗マスタ', description: '店舗情報の管理', icon: 'fa-store', href: '../master/store.html', count: 12 },
+                { title: 'ユーザーマスタ', description: 'システムユーザーの管理', icon: 'fa-users', href: '../master/user.html', count: 45 },
+                { title: 'サプライヤーマスタ', description: '取引先情報の管理', icon: 'fa-truck', href: '../master/supplier.html', count: 28 },
+                { title: '商品マスタ', description: '商品情報の管理', icon: 'fa-box', href: '../master/product.html', count: 156 }
+            ];
+
+            const recentUpdates = [
+                { type: 'store', title: '店舗マスタ', message: '新しい店舗「札幌店」が追加されました', daysAgo: 1, icon: 'fa-store', bgColor: 'bg-emerald-100', iconColor: 'text-emerald-600' },
+                { type: 'user', title: 'ユーザーマスタ', message: 'ユーザー「田中太郎」の権限が変更されました', daysAgo: 2, icon: 'fa-users', bgColor: 'bg-blue-100', iconColor: 'text-blue-600' },
+                { type: 'supplier', title: 'サプライヤーマスタ', message: 'サプライヤー「ABC商事」の連絡先が更新されました', daysAgo: 3, icon: 'fa-truck', bgColor: 'bg-amber-100', iconColor: 'text-amber-600' },
+                { type: 'product', title: '商品マスタ', message: '新商品「デジタルサイネージ用データ」が追加されました', daysAgo: 4, icon: 'fa-box', bgColor: 'bg-purple-100', iconColor: 'text-purple-600' }
+            ];
+
+            const cardsList = document.getElementById('master-cards-list');
+            masterItems.forEach(item => {
+                const a = document.createElement('a');
+                a.href = item.href;
+                a.className = 'block';
+                a.innerHTML = `
+                    <div class="bg-white rounded-lg shadow-sm border border-gray-200 h-full hover:bg-gray-50 transition-colors cursor-pointer p-6">
+                        <div class="flex flex-row items-center justify-between pb-2">
+                            <h3 class="text-lg font-semibold text-gray-800">${item.title}</h3>
+                            <div class="h-8 w-8 rounded-full bg-emerald-100 flex items-center justify-center">
+                                <span class="text-sm font-medium text-emerald-700">${item.count}</span>
+                            </div>
+                        </div>
+                        <div class="flex flex-col items-center justify-center py-4">
+                            <i class="fas ${item.icon} text-4xl text-emerald-500"></i>
+                            <p class="mt-3 text-sm text-gray-500">${item.description}</p>
+                        </div>
+                    </div>
+                `;
+                cardsList.appendChild(a);
+            });
+
+            const updatesList = document.getElementById('recent-updates-list');
+            recentUpdates.forEach(update => {
+                const div = document.createElement('div');
+                div.className = 'flex items-start space-x-4 border-b border-gray-100 pb-4 last:border-0 last:pb-0';
+                div.innerHTML = `
+                    <div class="w-10 h-10 rounded-full flex items-center justify-center ${update.bgColor}">
+                        <i class="fas ${update.icon} text-lg ${update.iconColor}"></i>
+                    </div>
+                    <div class="flex-1">
+                        <div class="flex justify-between items-center">
+                            <h4 class="font-medium text-gray-800">${update.title}が更新されました</h4>
+                            <span class="text-sm text-gray-400">${update.daysAgo}日前</span>
+                        </div>
+                        <p class="text-sm text-gray-500 mt-1">${update.message}</p>
+                    </div>
+                `;
+                updatesList.appendChild(div);
+            });
+        });
+    </script>
+</body>
+
+</html>

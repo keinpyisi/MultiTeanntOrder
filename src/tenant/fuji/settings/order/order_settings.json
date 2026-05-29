@@ -1,0 +1,11 @@
+{
+    "supplier_delivery_slip": false,
+    "supplier_delivery_service": false,
+    "supplier_delivery_time": false,
+    "hq_delivery_slip": false,
+    "hq_delivery_service": false,
+    "hq_delivery_time": false,
+    "use_inventory_management": false,
+    "default_sidebar_open": false,
+    "order_price_policy": "latest_with_warning"
+}

@@ -1,0 +1,29 @@
+FROM rockylinux:9
+
+ARG NODE_MAJOR=25
+
+RUN dnf -y update \
+ && dnf -y install \
+    bash \
+    sudo \
+    git \
+    ca-certificates \
+    findutils \
+    which \
+    tar \
+    gzip \
+    xz \
+    unzip \
+    jq \
+    openssh-clients \
+    sshpass \
+    nmap-ncat \
+ && dnf -y clean all \
+ && rm -rf /var/cache/dnf
+
+RUN curl -fsSL "https://rpm.nodesource.com/setup_${NODE_MAJOR}.x" | bash - \
+ && dnf -y install nodejs \
+ && dnf -y clean all \
+ && rm -rf /var/cache/dnf
+
+RUN node -v && npm -v

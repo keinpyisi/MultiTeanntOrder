@@ -1,0 +1,20 @@
+{
+    "Rental Template": {
+        "name": "Rental Template",
+        "list_layout": "template.Rental Template.list_layout",
+        "grid_layout": "template.Rental Template.grid_layout",
+        "detail_layout": "template.Rental Template.detail_layout",
+        "cart_detail_layout": "template.Rental Template.cart_detail_layout",
+        "invoice_layout": "template.Rental Template.invoice_template",
+        "cart_modal_layout": "template.Rental Template.cart_modal_layout"
+    },
+    "hansoku": {
+        "name": "hansoku",
+        "list_layout": "template.hansoku.list_layout",
+        "grid_layout": "template.hansoku.grid_layout",
+        "detail_layout": "template.hansoku.detail_layout",
+        "cart_detail_layout": "template.hansoku.cart_detail_layout",
+        "invoice_layout": "template.hansoku.invoice_template",
+        "cart_modal_layout": "template.hansoku.cart_modal_layout"
+    }
+}

@@ -1,0 +1,25 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(grep -rn \"submitManualTemplates\\\\|get_all_template\" c:/Users/00071052/Documents/hatchuu/hatchuu_main/f-order/src/resources/js/tenant/Back/ --include=*.js)",
+      "Read(//var/www/html/tenant/fuji/settings/**)",
+      "Bash(find src/storage -name templates.json -path */fuji/*)",
+      "Bash(cmd.exe /c \"npm run build\")",
+      "Bash(\"/c/Program Files/nodejs/npm.cmd\" run build)",
+      "Bash(cmd.exe /c \"where node\")",
+      "Bash(find src:*)",
+      "Bash(xargs grep:*)",
+      "Bash(sed -n '420,430p' \"src/tenant/fuji/layouts/template/Rental Template/request_form_template.blade.php\")",
+      "Read(//tmp/**)",
+      "Bash(sed -i 's/\\\\.col-location { width: 50px; }/\\\\.col-location { width: 120px; }/' \"src/tenant/fuji/layouts/template/Rental Template/request_form_template.blade.php\")",
+      "Bash(sed -n '160,162p' \"src/tenant/fuji/layouts/template/Rental Template/request_form_template.blade.php\")",
+      "Bash(sed -i 's/\\\\.col-price { width: 25px; }/\\\\.col-price { width: 18px; }/' \"src/tenant/fuji/layouts/template/Rental Template/request_form_template.blade.php\")",
+      "Bash(sed -n '157p' \"src/tenant/fuji/layouts/template/Rental Template/request_form_template.blade.php\")",
+      "Bash(sed -i 's/<td class=\"\"text-right\"\" colspan=\"\"2\"\" style=\"\"padding: 0;\"\"><td class=\"\"text-right\"\" style=\"\"padding: 0; font-size: 6pt; text-align: right;\"\">/' \"src/tenant/fuji/layouts/template/Rental Template/request_form_template.blade.php\")",
+      "Bash(sed -n '266p' \"src/tenant/fuji/layouts/template/Rental Template/request_form_template.blade.php\")"
+    ],
+    "additionalDirectories": [
+      "\\tmp"
+    ]
+  }
+}

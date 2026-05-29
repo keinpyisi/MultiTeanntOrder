@@ -1,0 +1,13 @@
+{
+    "Servers": {
+        "1": {
+            "Name": "f_order_db",
+            "Group": "Servers",
+            "Port": 5432,
+            "Username": "hatchuu",
+            "Host": "db",
+            "SSLMode": "prefer",
+            "MaintenanceDB": "postgres"
+        }
+    }
+}

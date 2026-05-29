@@ -1,0 +1,807 @@
+{
+    "fuji_common": {
+        "pattern_id": "fuji_common",
+        "name": "フジ商品インポート",
+        "sheet": "商品取込",
+        "sample_file": "fuji\/imports\/products\/登録用マスタsanpuru.xlsx",
+        "sample_file_name": "登録用マスタsanpuru.xlsx",
+        "start_row": "2",
+        "max_colnumber": "49",
+        "header_rows": [
+            1
+        ],
+        "col": [
+            {
+                "name": "category_name[0]",
+                "validation": "bail|required|string|row_distinct:category_name|exists:category,category_name,del_flag,0",
+                "jp_name": "商品カテゴリ",
+                "extra_sheet_from_modal": {
+                    "class": "",
+                    "title": "商品カテゴリーマスタ",
+                    "header_row": 1,
+                    "show_db_hints": true
+                }
+            },
+            {
+                "name": "product_cd",
+                "validation": "required|string",
+                "jp_name": "商品コード"
+            },
+            {
+                "name": "supplier",
+                "validation": "bail|required|string|exists:supplier,supplier_name,del_flag,0",
+                "jp_name": "サプライヤー",
+                "extra_sheet_from_modal": {
+                    "class": "",
+                    "title": "サプライヤーマスタ",
+                    "header_row": 1,
+                    "show_db_hints": true
+                }
+            },
+            {
+                "name": "product_name",
+                "validation": "required|string",
+                "jp_name": "商品名"
+            },
+            {
+                "name": "import_size",
+                "validation": "nullable|string",
+                "jp_name": "サイズ"
+            },
+            {
+                "name": "material",
+                "validation": "nullable|string",
+                "jp_name": "素材"
+            },
+            {
+                "name": "description",
+                "validation": "nullable|string",
+                "jp_name": "説明"
+            },
+            {
+                "name": "shipping_days",
+                "validation": "nullable|numeric",
+                "jp_name": "出荷日数"
+            },
+            {
+                "name": "lots",
+                "validation": "required|integer",
+                "jp_name": "ロット数"
+            },
+            {
+                "name": "inventory",
+                "validation": "required|numeric",
+                "jp_name": "在庫数"
+            },
+            {
+                "name": "safety_inventory",
+                "validation": "required|integer",
+                "jp_name": "安全在庫数"
+            },
+            {
+                "name": "product_status",
+                "validation": "bail|required|string|exists:product_status,product_status,del_flag,0",
+                "jp_name": "商品ステータス",
+                "extra_sheet_from_modal": {
+                    "class": "",
+                    "title": "商品ステータスマスタ",
+                    "header_row": 1,
+                    "show_db_hints": true
+                }
+            },
+            {
+                "name": "price[0]",
+                "validation": "required|numeric",
+                "jp_name": "価格1"
+            },
+            {
+                "name": "max_day[0]",
+                "validation": "required|numeric",
+                "jp_name": "期間1"
+            },
+            {
+                "name": "price[1]",
+                "validation": "nullable|numeric",
+                "jp_name": "価格2"
+            },
+            {
+                "name": "max_day[1]",
+                "validation": "nullable|numeric",
+                "jp_name": "期間2"
+            },
+            {
+                "name": "price[2]",
+                "validation": "nullable|numeric",
+                "jp_name": "価格3"
+            },
+            {
+                "name": "max_day[2]",
+                "validation": "nullable|numeric",
+                "jp_name": "期間3"
+            },
+            {
+                "name": "image[0]",
+                "validation": "bail|nullable|string|ends_with:.jpg,.JPG,.jpeg,.JPEG,.png,.PNG",
+                "jp_name": "商品画像1"
+            },
+            {
+                "name": "image[1]",
+                "validation": "bail|nullable|string|ends_with:.jpg,.JPG,.jpeg,.JPEG,.png,.PNG",
+                "jp_name": "商品画像2"
+            },
+            {
+                "name": "image[2]",
+                "validation": "bail|nullable|string|ends_with:.jpg,.JPG,.jpeg,.JPEG,.png,.PNG",
+                "jp_name": "商品画像3"
+            },
+            {
+                "name": "store_group[0]",
+                "validation": "bail|required|string|row_distinct:store_group|exists:store_group,group_name,del_flag,0",
+                "jp_name": "店舗グループ1",
+                "extra_sheet_from_modal": {
+                    "class": "",
+                    "title": "店舗グループマスタ",
+                    "header_row": 1,
+                    "show_db_hints": true
+                }
+            },
+            {
+                "name": "store_group[1]",
+                "validation": "bail|nullable|string|row_distinct:store_group|exists:store_group,group_name,del_flag,0",
+                "jp_name": "店舗グループ2",
+                "extra_sheet_from_modal": {
+                    "class": "",
+                    "title": "店舗グループマスタ",
+                    "header_row": 1,
+                    "show_db_hints": true
+                }
+            },
+            {
+                "name": "store_group[2]",
+                "validation": "bail|nullable|string|row_distinct:store_group|exists:store_group,group_name,del_flag,0",
+                "jp_name": "店舗グループ3",
+                "extra_sheet_from_modal": {
+                    "class": "",
+                    "title": "店舗グループマスタ",
+                    "header_row": 1,
+                    "show_db_hints": true
+                }
+            },
+            {
+                "name": "dept[0]",
+                "validation": "bail|required|string|row_distinct:dept|exists:dept,dept_name,del_flag,0",
+                "jp_name": "部門1",
+                "extra_sheet_from_modal": {
+                    "class": "",
+                    "title": "部門マスター",
+                    "header_row": 1,
+                    "show_db_hints": true
+                }
+            },
+            {
+                "name": "dept[1]",
+                "validation": "bail|nullable|string|row_distinct:dept|exists:dept,dept_name,del_flag,0",
+                "jp_name": "部門2",
+                "extra_sheet_from_modal": {
+                    "class": "",
+                    "title": "部門マスター",
+                    "header_row": 1,
+                    "show_db_hints": true
+                }
+            },
+            {
+                "name": "dept[2]",
+                "validation": "bail|nullable|string|row_distinct:dept|exists:dept,dept_name,del_flag,0",
+                "jp_name": "部門3",
+                "extra_sheet_from_modal": {
+                    "class": "",
+                    "title": "部門マスター",
+                    "header_row": 1,
+                    "show_db_hints": true
+                }
+            },
+            {
+                "name": "dept[3]",
+                "validation": "bail|nullable|string|row_distinct:dept|exists:dept,dept_name,del_flag,0",
+                "jp_name": "部門4",
+                "extra_sheet_from_modal": {
+                    "class": "",
+                    "title": "部門マスター",
+                    "header_row": 1,
+                    "show_db_hints": true
+                }
+            },
+            {
+                "name": "dept[4]",
+                "validation": "bail|nullable|string|row_distinct:dept|exists:dept,dept_name,del_flag,0",
+                "jp_name": "部門5",
+                "extra_sheet_from_modal": {
+                    "class": "",
+                    "title": "部門マスター",
+                    "header_row": 1,
+                    "show_db_hints": true
+                }
+            },
+            {
+                "name": "dept[5]",
+                "validation": "bail|nullable|string|row_distinct:dept|exists:dept,dept_name,del_flag,0",
+                "jp_name": "部門6",
+                "extra_sheet_from_modal": {
+                    "class": "",
+                    "title": "部門マスター",
+                    "header_row": 1,
+                    "show_db_hints": true
+                }
+            },
+            {
+                "name": "dept[6]",
+                "validation": "bail|nullable|string|row_distinct:dept|exists:dept,dept_name,del_flag,0",
+                "jp_name": "部門7",
+                "extra_sheet_from_modal": {
+                    "class": "",
+                    "title": "部門マスター",
+                    "header_row": 1,
+                    "show_db_hints": true
+                }
+            },
+            {
+                "name": "dept[7]",
+                "validation": "bail|nullable|string|row_distinct:dept|exists:dept,dept_name,del_flag,0",
+                "jp_name": "部門8",
+                "extra_sheet_from_modal": {
+                    "class": "",
+                    "title": "部門マスター",
+                    "header_row": 1,
+                    "show_db_hints": true
+                }
+            },
+            {
+                "name": "dept[8]",
+                "validation": "bail|nullable|string|row_distinct:dept|exists:dept,dept_name,del_flag,0",
+                "jp_name": "部門9",
+                "extra_sheet_from_modal": {
+                    "class": "",
+                    "title": "部門マスター",
+                    "header_row": 1,
+                    "show_db_hints": true
+                }
+            },
+            {
+                "name": "dept[9]",
+                "validation": "bail|nullable|string|row_distinct:dept|exists:dept,dept_name,del_flag,0",
+                "jp_name": "部門10",
+                "extra_sheet_from_modal": {
+                    "class": "",
+                    "title": "部門マスター",
+                    "header_row": 1,
+                    "show_db_hints": true
+                }
+            },
+            {
+                "name": "dept[10]",
+                "validation": "bail|nullable|string|row_distinct:dept|exists:dept,dept_name,del_flag,0",
+                "jp_name": "部門11",
+                "extra_sheet_from_modal": {
+                    "class": "",
+                    "title": "部門マスター",
+                    "header_row": 1,
+                    "show_db_hints": true
+                }
+            },
+            {
+                "name": "dept[11]",
+                "validation": "bail|nullable|string|row_distinct:dept|exists:dept,dept_name,del_flag,0",
+                "jp_name": "部門12",
+                "extra_sheet_from_modal": {
+                    "class": "",
+                    "title": "部門マスター",
+                    "header_row": 1,
+                    "show_db_hints": true
+                }
+            },
+            {
+                "name": "dept[12]",
+                "validation": "bail|nullable|string|row_distinct:dept|exists:dept,dept_name,del_flag,0",
+                "jp_name": "部門13",
+                "extra_sheet_from_modal": {
+                    "class": "",
+                    "title": "部門マスター",
+                    "header_row": 1,
+                    "show_db_hints": true
+                }
+            },
+            {
+                "name": "dept[13]",
+                "validation": "bail|nullable|string|row_distinct:dept|exists:dept,dept_name,del_flag,0",
+                "jp_name": "部門14",
+                "extra_sheet_from_modal": {
+                    "class": "",
+                    "title": "部門マスター",
+                    "header_row": 1,
+                    "show_db_hints": true
+                }
+            },
+            {
+                "name": "dept[14]",
+                "validation": "bail|nullable|string|row_distinct:dept|exists:dept,dept_name,del_flag,0",
+                "jp_name": "部門15",
+                "extra_sheet_from_modal": {
+                    "class": "",
+                    "title": "部門マスター",
+                    "header_row": 1,
+                    "show_db_hints": true
+                }
+            },
+            {
+                "name": "dept[15]",
+                "validation": "bail|nullable|string|row_distinct:dept|exists:dept,dept_name,del_flag,0",
+                "jp_name": "部門16",
+                "extra_sheet_from_modal": {
+                    "class": "",
+                    "title": "部門マスター",
+                    "header_row": 1,
+                    "show_db_hints": true
+                }
+            },
+            {
+                "name": "dept[16]",
+                "validation": "bail|nullable|string|row_distinct:dept|exists:dept,dept_name,del_flag,0",
+                "jp_name": "部門17",
+                "extra_sheet_from_modal": {
+                    "class": "",
+                    "title": "部門マスター",
+                    "header_row": 1,
+                    "show_db_hints": true
+                }
+            },
+            {
+                "name": "dept[17]",
+                "validation": "bail|nullable|string|row_distinct:dept|exists:dept,dept_name,del_flag,0",
+                "jp_name": "部門18",
+                "extra_sheet_from_modal": {
+                    "class": "",
+                    "title": "部門マスター",
+                    "header_row": 1,
+                    "show_db_hints": true
+                }
+            },
+            {
+                "name": "dept[18]",
+                "validation": "bail|nullable|string|row_distinct:dept|exists:dept,dept_name,del_flag,0",
+                "jp_name": "部門19",
+                "extra_sheet_from_modal": {
+                    "class": "",
+                    "title": "部門マスター",
+                    "header_row": 1,
+                    "show_db_hints": true
+                }
+            },
+            {
+                "name": "dept[19]",
+                "validation": "bail|nullable|string|row_distinct:dept|exists:dept,dept_name,del_flag,0",
+                "jp_name": "部門20",
+                "extra_sheet_from_modal": {
+                    "class": "",
+                    "title": "部門マスター",
+                    "header_row": 1,
+                    "show_db_hints": true
+                }
+            },
+            {
+                "name": "dl_file",
+                "validation": "nullable|string|ends_with:.pdf,.PDF,.zip,.ZIP,.txt,.TXT,.csv,.CSV,.tsv,.TSV,.gif,.GIF,.jpg,.JPG,.jpeg,.JPEG,.png,.PNG,.xlsx,.XLSX,.xlsm,.XLSM,.xls,.XLS,.doc,.DOC,.docx,.DOCX,.ppt,.PPT,.pptx,.PPTX",
+                "jp_name": "ダウンロードファイル"
+            },
+            {
+                "name": "note",
+                "validation": "nullable|string",
+                "jp_name": "備考"
+            }
+        ]
+    },
+    "orix_import": {
+        "pattern_id": "orix_import",
+        "name": "オリックス販促備品_TEST",
+        "sheet": "Sheet1",
+        "sample_file": "fuji/imports/products/オリックス販促備品_TEST.xlsx",
+        "sample_file_name": "オリックス販促備品_TEST.xlsx",
+        "start_row": "2",
+        "max_colnumber": "47",
+        "header_rows": [
+            1
+        ],
+        "col": [
+            {
+                "name": "category_name[0]",
+                "validation": "bail|required|string|row_distinct:category_name|exists:category,category_name,del_flag,0",
+                "jp_name": "商品カテゴリ",
+                "extra_sheet_from_modal": {
+                    "class": "",
+                    "title": "商品カテゴリーマスタ",
+                    "header_row": 1,
+                    "show_db_hints": true
+                }
+            },
+            {
+                "name": "product_cd",
+                "validation": "required|string",
+                "jp_name": "商品コード"
+            },
+            {
+                "name": "supplier",
+                "validation": "bail|required|string|exists:supplier,supplier_name,del_flag,0",
+                "jp_name": "サプライヤー",
+                "extra_sheet_from_modal": {
+                    "class": "",
+                    "title": "サプライヤーマスタ",
+                    "header_row": 1,
+                    "show_db_hints": true
+                }
+            },
+            {
+                "name": "product_name",
+                "validation": "required|string",
+                "jp_name": "商品名"
+            },
+            {
+                "name": "import_size",
+                "validation": "nullable|string",
+                "jp_name": "サイズ"
+            },
+            {
+                "name": "material",
+                "validation": "nullable|string",
+                "jp_name": "素材"
+            },
+            {
+                "name": "description",
+                "validation": "nullable|string",
+                "jp_name": "説明"
+            },
+            {
+                "name": "shipping_days",
+                "validation": "nullable|numeric",
+                "jp_name": "出荷日数"
+            },
+            {
+                "name": "lots",
+                "validation": "required|integer",
+                "jp_name": "ロット数"
+            },
+            {
+                "name": "inventory",
+                "validation": "nullable|numeric",
+                "jp_name": "在庫数"
+            },
+            {
+                "name": "safety_inventory",
+                "validation": "nullable|numeric",
+                "jp_name": "安全在庫数"
+            },
+            {
+                "name": "product_status",
+                "validation": "bail|nullable|string|exists:product_status,product_status,del_flag,0",
+                "jp_name": "商品ステータス",
+                "extra_sheet_from_modal": {
+                    "class": "",
+                    "title": "商品ステータスマスタ",
+                    "header_row": 1,
+                    "show_db_hints": true
+                }
+            },
+            {
+                "name": "price[0]",
+                "validation": "nullable|numeric",
+                "jp_name": "価格1"
+            },
+            {
+                "name": "max_day[0]",
+                "validation": "nullable|string",
+                "jp_name": "期間1"
+            },
+            {
+                "name": "price[1]",
+                "validation": "nullable|numeric",
+                "jp_name": "価格2"
+            },
+            {
+                "name": "max_day[1]",
+                "validation": "nullable|string",
+                "jp_name": "期間2"
+            },
+            {
+                "name": "price[2]",
+                "validation": "nullable|numeric",
+                "jp_name": "価格3"
+            },
+            {
+                "name": "max_day[2]",
+                "validation": "nullable|string",
+                "jp_name": "期間3"
+            },
+            {
+                "name": "image[0]",
+                "validation": "nullable|string|ends_with:.jpg,.JPG,.jpeg,.JPEG,.png,.PNG",
+                "jp_name": "商品画像1"
+            },
+            {
+                "name": "image[1]",
+                "validation": "nullable|string|ends_with:.jpg,.JPG,.jpeg,.JPEG,.png,.PNG",
+                "jp_name": "商品画像2"
+            },
+            {
+                "name": "image[2]",
+                "validation": "nullable|string|ends_with:.jpg,.JPG,.jpeg,.JPEG,.png,.PNG",
+                "jp_name": "商品画像3"
+            },
+            {
+                "name": "store_group[0]",
+                "validation": "bail|required|string|row_distinct:store_group|exists:store_group,group_name,del_flag,0",
+                "jp_name": "店舗グループ1",
+                "extra_sheet_from_modal": {
+                    "class": "",
+                    "title": "店舗グループマスタ",
+                    "header_row": 1,
+                    "show_db_hints": true
+                }
+            },
+            {
+                "name": "store_group[1]",
+                "validation": "bail|nullable|string|row_distinct:store_group|exists:store_group,group_name,del_flag,0",
+                "jp_name": "店舗グループ2",
+                "extra_sheet_from_modal": {
+                    "class": "",
+                    "title": "店舗グループマスタ",
+                    "header_row": 1,
+                    "show_db_hints": true
+                }
+            },
+            {
+                "name": "store_group[2]",
+                "validation": "bail|nullable|string|row_distinct:store_group|exists:store_group,group_name,del_flag,0",
+                "jp_name": "店舗グループ3",
+                "extra_sheet_from_modal": {
+                    "class": "",
+                    "title": "店舗グループマスタ",
+                    "header_row": 1,
+                    "show_db_hints": true
+                }
+            },
+            {
+                "name": "dept[0]",
+                "validation": "bail|required|string|row_distinct:dept|exists:dept,dept_name,del_flag,0",
+                "jp_name": "部門1",
+                "extra_sheet_from_modal": {
+                    "class": "",
+                    "title": "部門マスター",
+                    "header_row": 1,
+                    "show_db_hints": true
+                }
+            },
+            {
+                "name": "dept[1]",
+                "validation": "bail|nullable|string|row_distinct:dept|exists:dept,dept_name,del_flag,0",
+                "jp_name": "部門2",
+                "extra_sheet_from_modal": {
+                    "class": "",
+                    "title": "部門マスター",
+                    "header_row": 1,
+                    "show_db_hints": true
+                }
+            },
+            {
+                "name": "dept[2]",
+                "validation": "bail|nullable|string|row_distinct:dept|exists:dept,dept_name,del_flag,0",
+                "jp_name": "部門3",
+                "extra_sheet_from_modal": {
+                    "class": "",
+                    "title": "部門マスター",
+                    "header_row": 1,
+                    "show_db_hints": true
+                }
+            },
+            {
+                "name": "dept[3]",
+                "validation": "bail|nullable|string|row_distinct:dept|exists:dept,dept_name,del_flag,0",
+                "jp_name": "部門4",
+                "extra_sheet_from_modal": {
+                    "class": "",
+                    "title": "部門マスター",
+                    "header_row": 1,
+                    "show_db_hints": true
+                }
+            },
+            {
+                "name": "dept[4]",
+                "validation": "bail|nullable|string|row_distinct:dept|exists:dept,dept_name,del_flag,0",
+                "jp_name": "部門5",
+                "extra_sheet_from_modal": {
+                    "class": "",
+                    "title": "部門マスター",
+                    "header_row": 1,
+                    "show_db_hints": true
+                }
+            },
+            {
+                "name": "dept[5]",
+                "validation": "bail|nullable|string|row_distinct:dept|exists:dept,dept_name,del_flag,0",
+                "jp_name": "部門6",
+                "extra_sheet_from_modal": {
+                    "class": "",
+                    "title": "部門マスター",
+                    "header_row": 1,
+                    "show_db_hints": true
+                }
+            },
+            {
+                "name": "dept[6]",
+                "validation": "bail|nullable|string|row_distinct:dept|exists:dept,dept_name,del_flag,0",
+                "jp_name": "部門7",
+                "extra_sheet_from_modal": {
+                    "class": "",
+                    "title": "部門マスター",
+                    "header_row": 1,
+                    "show_db_hints": true
+                }
+            },
+            {
+                "name": "dept[7]",
+                "validation": "bail|nullable|string|row_distinct:dept|exists:dept,dept_name,del_flag,0",
+                "jp_name": "部門8",
+                "extra_sheet_from_modal": {
+                    "class": "",
+                    "title": "部門マスター",
+                    "header_row": 1,
+                    "show_db_hints": true
+                }
+            },
+            {
+                "name": "dept[8]",
+                "validation": "bail|nullable|string|row_distinct:dept|exists:dept,dept_name,del_flag,0",
+                "jp_name": "部門9",
+                "extra_sheet_from_modal": {
+                    "class": "",
+                    "title": "部門マスター",
+                    "header_row": 1,
+                    "show_db_hints": true
+                }
+            },
+            {
+                "name": "dept[9]",
+                "validation": "bail|nullable|string|row_distinct:dept|exists:dept,dept_name,del_flag,0",
+                "jp_name": "部門10",
+                "extra_sheet_from_modal": {
+                    "class": "",
+                    "title": "部門マスター",
+                    "header_row": 1,
+                    "show_db_hints": true
+                }
+            },
+            {
+                "name": "dept[10]",
+                "validation": "bail|nullable|string|row_distinct:dept|exists:dept,dept_name,del_flag,0",
+                "jp_name": "部門11",
+                "extra_sheet_from_modal": {
+                    "class": "",
+                    "title": "部門マスター",
+                    "header_row": 1,
+                    "show_db_hints": true
+                }
+            },
+            {
+                "name": "dept[11]",
+                "validation": "bail|nullable|string|row_distinct:dept|exists:dept,dept_name,del_flag,0",
+                "jp_name": "部門12",
+                "extra_sheet_from_modal": {
+                    "class": "",
+                    "title": "部門マスター",
+                    "header_row": 1,
+                    "show_db_hints": true
+                }
+            },
+            {
+                "name": "dept[12]",
+                "validation": "bail|nullable|string|row_distinct:dept|exists:dept,dept_name,del_flag,0",
+                "jp_name": "部門13",
+                "extra_sheet_from_modal": {
+                    "class": "",
+                    "title": "部門マスター",
+                    "header_row": 1,
+                    "show_db_hints": true
+                }
+            },
+            {
+                "name": "dept[13]",
+                "validation": "bail|nullable|string|row_distinct:dept|exists:dept,dept_name,del_flag,0",
+                "jp_name": "部門14",
+                "extra_sheet_from_modal": {
+                    "class": "",
+                    "title": "部門マスター",
+                    "header_row": 1,
+                    "show_db_hints": true
+                }
+            },
+            {
+                "name": "dept[14]",
+                "validation": "bail|nullable|string|row_distinct:dept|exists:dept,dept_name,del_flag,0",
+                "jp_name": "部門15",
+                "extra_sheet_from_modal": {
+                    "class": "",
+                    "title": "部門マスター",
+                    "header_row": 1,
+                    "show_db_hints": true
+                }
+            },
+            {
+                "name": "dept[15]",
+                "validation": "bail|nullable|string|row_distinct:dept|exists:dept,dept_name,del_flag,0",
+                "jp_name": "部門16",
+                "extra_sheet_from_modal": {
+                    "class": "",
+                    "title": "部門マスター",
+                    "header_row": 1,
+                    "show_db_hints": true
+                }
+            },
+            {
+                "name": "dept[16]",
+                "validation": "bail|nullable|string|row_distinct:dept|exists:dept,dept_name,del_flag,0",
+                "jp_name": "部門17",
+                "extra_sheet_from_modal": {
+                    "class": "",
+                    "title": "部門マスター",
+                    "header_row": 1,
+                    "show_db_hints": true
+                }
+            },
+            {
+                "name": "dept[17]",
+                "validation": "bail|nullable|string|row_distinct:dept|exists:dept,dept_name,del_flag,0",
+                "jp_name": "部門18",
+                "extra_sheet_from_modal": {
+                    "class": "",
+                    "title": "部門マスター",
+                    "header_row": 1,
+                    "show_db_hints": true
+                }
+            },
+            {
+                "name": "dept[18]",
+                "validation": "bail|nullable|string|row_distinct:dept|exists:dept,dept_name,del_flag,0",
+                "jp_name": "部門19",
+                "extra_sheet_from_modal": {
+                    "class": "",
+                    "title": "部門マスター",
+                    "header_row": 1,
+                    "show_db_hints": true
+                }
+            },
+            {
+                "name": "dept[19]",
+                "validation": "bail|nullable|string|row_distinct:dept|exists:dept,dept_name,del_flag,0",
+                "jp_name": "部門20",
+                "extra_sheet_from_modal": {
+                    "class": "",
+                    "title": "部門マスター",
+                    "header_row": 1,
+                    "show_db_hints": true
+                }
+            },
+            {
+                "name": "dl_file",
+                "validation": "nullable|string|ends_with:.pdf,.PDF,.zip,.ZIP,.txt,.TXT,.csv,.CSV,.tsv,.TSV,.gif,.GIF,.jpg,.JPG,.jpeg,.JPEG,.png,.PNG,.xlsx,.XLSX,.xlsm,.XLSM,.xls,.XLS,.doc,.DOC,.docx,.DOCX,.ppt,.PPT,.pptx,.PPTX",
+                "jp_name": "ダウンロードファイル"
+            },
+            {
+                "name": "note",
+                "validation": "nullable|string",
+                "jp_name": "備考"
+            },
+            {
+                "name": "items[0]",
+                "validation": "nullable|string",
+                "jp_name": "サプライヤー管理コード"
+            }
+        ]
+    }
+}

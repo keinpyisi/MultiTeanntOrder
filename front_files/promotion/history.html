@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>お店みえーる - スーパーマーケット購買管理システム</title>
+    <!-- Removed Alpine.js -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+    </style>
+</head>
+
+<body class="bg-gray-50 h-screen overflow-hidden antialiased">
+    <div class="flex h-screen">
+        <!-- Sidebar -->
+        <div id="sidebar"
+            class="bg-white border-r border-gray-200 h-full flex flex-col transition-all duration-300 ease-in-out relative z-[60] w-72">
+            <button id="sidebar-toggle"
+                class="absolute -right-3 top-12 z-[70] h-7 w-7 rounded-full border border-gray-200 bg-white text-gray-500 shadow flex items-center justify-center hover:text-gray-700 focus:outline-none">
+                <i id="sidebar-icon" class="fas fa-chevron-left text-[12px]"></i>
+            </button>
+            <div
+                class="sticky top-0 z-20 flex items-center gap-2 border-b border-gray-100 bg-white/95 px-3 py-3 backdrop-blur">
+                <div id="sidebar-header" class="flex items-center gap-2">
+                    <div class="grid h-9 w-9 place-items-center rounded-xl bg-emerald-600 text-white shadow-sm">
+                        <i class="fas fa-store"></i>
+                    </div>
+                    <div class="min-w-0 sidebar-text">
+                        <div class="truncate text-sm font-semibold leading-5 text-emerald-600">お店みえーる</div>
+                        <div class="text-xs text-gray-400">Dashboard</div>
+                    </div>
+                </div>
+            </div>
+            <nav class="flex-1 overflow-y-auto px-2 py-2">
+                <ul id="sidebar-menu" class="space-y-1">
+                    <!-- Menu Items injected by sidebar.js -->
+                </ul>
+            </nav>
+            <div class="border-t border-gray-100 px-3 py-3 text-center text-[11px] text-gray-400 sidebar-text">© 2025
+                お店みえーる</div>
+        </div>
+
+        <!-- メインコンテンツ -->
+        <div class="flex min-h-0 flex-1 flex-col overflow-hidden">
+            <!-- ヘッダー -->
+            <header class="h-16 border-b bg-white flex items-center justify-between px-4 shadow-sm z-10">
+                <div class="flex items-center gap-4">
+                    <h2 class="text-lg font-medium text-gray-800">株式会社XXX</h2>
+                </div>
+                <div class="flex items-center gap-4">
+                    <div class="relative">
+                        <button id="user-menu-btn"
+                            class="flex items-center gap-3 outline-none hover:bg-gray-50 p-2 rounded-lg transition">
+                            <div class="text-xs text-right hidden sm:block">
+                                <p class="font-medium text-gray-700">佐藤一郎</p>
+                                <p class="text-gray-500">東京店 店長</p>
+                            </div>
+                            <div
+                                class="w-9 h-9 bg-emerald-100 text-emerald-600 rounded-full flex items-center justify-center border border-emerald-200">
+                                <i class="fas fa-user text-sm"></i>
+                            </div>
+                        </button>
+                    </div>
+                </div>
+            </header>
+
+            <!-- メインコンテンツエリア -->
+            <main class="flex-1 overflow-auto bg-gray-50 p-4 sm:p-6 lg:p-8">
+                <div class="container mx-auto space-y-6">
+                    <!-- ヘッダー -->
+                    <div>
+                        <h1 class="text-2xl font-bold tracking-tight">依頼一覧</h1>
+                        <p class="text-muted-foreground">過去の販促物作成依頼履歴を確認できます</p>
+                    </div>
+
+                    <!-- 検索条件 -->
+                    <div class="bg-white rounded-lg shadow-sm border border-gray-200">
+                        <div class="p-6">
+                            <h2 class="text-lg font-semibold mb-4">検索条件</h2>
+                            <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+                                <div>
+                                    <label class="text-sm font-medium">依頼番号</label>
+                                    <input type="text" placeholder="依頼番号を入力"
+                                        class="mt-1 w-full rounded-md border border-gray-300 p-2 text-sm focus:ring-emerald-500 focus:border-emerald-500">
+                                </div>
+                                <div>
+                                    <label class="text-sm font-medium">依頼者</label>
+                                    <input type="text" placeholder="依頼者名を入力"
+                                        class="mt-1 w-full rounded-md border border-gray-300 p-2 text-sm focus:ring-emerald-500 focus:border-emerald-500">
+                                </div>
+                                <div>
+                                    <label class="text-sm font-medium">期間</label>
+                                    <div class="flex space-x-2">
+                                        <input type="date" class="flex-1 rounded-md border border-gray-300 p-2 text-sm">
+                                        <span class="flex items-center text-gray-500">～</span>
+                                        <input type="date" class="flex-1 rounded-md border border-gray-300 p-2 text-sm">
+                                    </div>
+                                </div>
+                                <div class="flex items-end justify-end">
+                                    <button
+                                        class="inline-flex items-center px-4 py-2 bg-emerald-600 hover:bg-emerald-700 text-white rounded-md text-sm font-medium transition">
+                                        <i class="fas fa-search mr-2 h-4 w-4"></i>
+                                        検索
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 依頼一覧 -->
+                    <div class="bg-white rounded-lg shadow-sm border border-gray-200">
+                        <div class="p-6">
+                            <div class="border-b mb-4">
+                                <div class="flex space-x-2" role="tablist">
+                                    <button data-tab="all"
+                                        class="px-4 py-2 text-sm font-medium border-b-2 border-[#ff0066] text-[#ff0066]">すべて</button>
+                                    <button data-tab="pending"
+                                        class="px-4 py-2 text-sm font-medium text-gray-500 hover:text-gray-700 transition">確認待ち</button>
+                                    <button data-tab="inprogress"
+                                        class="px-4 py-2 text-sm font-medium text-gray-500 hover:text-gray-700 transition">制作中</button>
+                                    <button data-tab="completed"
+                                        class="px-4 py-2 text-sm font-medium text-gray-500 hover:text-gray-700 transition">完了</button>
+                                    <button data-tab="cancelled"
+                                        class="px-4 py-2 text-sm font-medium text-gray-500 hover:text-gray-700 transition">中止</button>
+                                </div>
+                            </div>
+
+                            <div class="overflow-x-auto">
+                                <table class="w-full text-sm text-left">
+                                    <thead class="bg-gray-50 text-gray-500 uppercase tracking-wider">
+                                        <tr class="border-b">
+                                            <th class="p-3 font-medium">依頼番号</th>
+                                            <th class="p-3 font-medium">タイトル</th>
+                                            <th class="p-3 font-medium">依頼者</th>
+                                            <th class="p-3 font-medium">依頼日</th>
+                                            <th class="p-3 font-medium">納期</th>
+                                            <th class="p-3 font-medium">ステータス</th>
+                                            <th class="p-3 font-medium">操作</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody class="divide-y divide-gray-200">
+                                        <!-- Injected by promotion.js -->
+                                    </tbody>
+                                </table>
+                            </div>
+
+                            <!-- ページネーション (Placeholder) -->
+                            <div class="flex items-center justify-center space-x-2 py-6 border-t mt-4">
+                                <button
+                                    class="px-3 py-1 border border-gray-300 rounded-md text-sm bg-white hover:bg-gray-50">前へ</button>
+                                <button class="px-3 py-1 bg-emerald-600 text-white rounded-md text-sm">1</button>
+                                <button
+                                    class="px-3 py-1 border border-gray-300 rounded-md text-sm bg-white hover:bg-gray-50">2</button>
+                                <button
+                                    class="px-3 py-1 border border-gray-300 rounded-md text-sm bg-white hover:bg-gray-50">3</button>
+                                <button
+                                    class="px-3 py-1 border border-gray-300 rounded-md text-sm bg-white hover:bg-gray-50">次へ</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <!-- 依頼詳細モーダル -->
+    <div id="detail-modal" class="fixed inset-0 z-[100] hidden" aria-labelledby="modal-title" role="dialog"
+        aria-modal="true">
+        <div class="fixed inset-0 bg-gray-500 bg-opacity-75 transition-opacity"></div>
+        <div class="fixed inset-0 z-10 w-screen overflow-y-auto">
+            <div class="flex min-h-full items-end justify-center p-4 text-center sm:items-center sm:p-0">
+                <div
+                    class="relative transform overflow-hidden rounded-lg bg-white text-left shadow-xl transition-all sm:my-8 sm:w-full sm:max-w-3xl">
+                    <div class="bg-white px-4 pb-4 pt-5 sm:p-6">
+                        <div class="flex justify-between items-start mb-4 border-b pb-4">
+                            <div>
+                                <h3 class="text-lg font-semibold text-gray-900">依頼詳細</h3>
+                                <p class="text-sm text-gray-500">販促物作成依頼の詳細情報</p>
+                            </div>
+                            <button id="close-detail-btn" class="text-gray-400 hover:text-gray-500">
+                                <i class="fas fa-times h-6 w-6"></i>
+                            </button>
+                        </div>
+
+                        <div class="space-y-6">
+                            <!-- 依頼情報 -->
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                <div class="border rounded-md p-4 bg-gray-50">
+                                    <h3 class="text-sm font-medium border-b pb-2 mb-3">依頼情報</h3>
+                                    <div class="space-y-3">
+                                        <div class="grid grid-cols-3 gap-2">
+                                            <span class="text-sm font-medium text-gray-500">依頼番号:</span>
+                                            <span id="modal-promo-id" class="text-sm col-span-2 font-mono"></span>
+                                        </div>
+                                        <div class="grid grid-cols-3 gap-2">
+                                            <span class="text-sm font-medium text-gray-500">タイトル:</span>
+                                            <span id="modal-promo-title" class="text-sm col-span-2"></span>
+                                        </div>
+                                        <div class="grid grid-cols-3 gap-2">
+                                            <span class="text-sm font-medium text-gray-500">依頼日:</span>
+                                            <span id="modal-promo-date" class="text-sm col-span-2"></span>
+                                        </div>
+                                        <div class="grid grid-cols-3 gap-2">
+                                            <span class="text-sm font-medium text-gray-500">納期:</span>
+                                            <span id="modal-promo-deadline" class="text-sm col-span-2"></span>
+                                        </div>
+                                        <div class="grid grid-cols-3 gap-2">
+                                            <span class="text-sm font-medium text-gray-500">依頼者:</span>
+                                            <span id="modal-promo-requester" class="text-sm col-span-2"></span>
+                                        </div>
+                                        <div class="grid grid-cols-3 gap-2">
+                                            <span class="text-sm font-medium text-gray-500">使用部門:</span>
+                                            <span id="modal-promo-dept" class="text-sm col-span-2"></span>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="border rounded-md p-4 bg-gray-50">
+                                    <h3 class="text-sm font-medium border-b pb-2 mb-3">詳細情報</h3>
+                                    <div class="space-y-3">
+                                        <div class="grid grid-cols-3 gap-2">
+                                            <span class="text-sm font-medium text-gray-500">ステータス:</span>
+                                            <span class="text-sm col-span-2">
+                                                <span id="modal-promo-status"></span>
+                                            </span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- 依頼内容 -->
+                            <div class="border rounded-md p-4 bg-gray-50">
+                                <h3 class="text-sm font-medium border-b pb-2 mb-3">依頼内容</h3>
+                                <p id="modal-promo-content" class="text-sm whitespace-pre-wrap"></p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 中止確認モーダル -->
+    <div id="cancel-modal" class="fixed inset-0 z-[110] hidden" aria-labelledby="modal-title" role="dialog"
+        aria-modal="true">
+        <div class="fixed inset-0 bg-gray-500 bg-opacity-75 transition-opacity"></div>
+        <div class="fixed inset-0 z-10 w-screen overflow-y-auto">
+            <div class="flex min-h-full items-center justify-center p-4 text-center">
+                <div
+                    class="relative transform overflow-hidden rounded-lg bg-white text-left shadow-xl transition-all sm:my-8 sm:w-full sm:max-w-md">
+                    <div class="bg-white p-6">
+                        <div class="sm:flex sm:items-start">
+                            <div
+                                class="mx-auto flex h-12 w-12 flex-shrink-0 items-center justify-center rounded-full bg-red-100 sm:mx-0 sm:h-10 sm:w-10">
+                                <i class="fas fa-exclamation-triangle text-red-600"></i>
+                            </div>
+                            <div class="mt-3 text-center sm:ml-4 sm:mt-0 sm:text-left">
+                                <h3 class="text-lg font-semibold leading-6 text-gray-900">依頼の中止</h3>
+                                <div class="mt-2">
+                                    <p class="text-sm text-gray-500">この依頼を中止してもよろしいですか？この操作は取り消せません。</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="bg-gray-50 px-4 py-3 sm:flex sm:flex-row-reverse sm:px-6">
+                        <button id="confirm-cancel-btn" type="button"
+                            class="inline-flex w-full justify-center rounded-md bg-red-600 px-3 py-2 text-sm font-semibold text-white shadow-sm hover:bg-red-500 sm:ml-3 sm:w-auto transition">中止する</button>
+                        <button id="close-cancel-btn" type="button"
+                            class="mt-3 inline-flex w-full justify-center rounded-md bg-white px-3 py-2 text-sm font-semibold text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 hover:bg-gray-50 sm:mt-0 sm:w-auto transition">キャンセル</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="../js/sidebar.js"></script>
+    <script src="../js/promotion.js"></script>
+</body>
+
+</html>

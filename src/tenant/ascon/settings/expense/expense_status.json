@@ -1,0 +1,39 @@
+{
+    "expense_table_list_defined": {
+        "262": {
+            "label": "メインカテゴリ",
+            "field": "mainCategory.name",
+            "empty": "未設定"
+        },
+        "263": {
+            "label": "親カテゴリ",
+            "field": "parent_category_name",
+            "empty": "未設定"
+        },
+        "3": {
+            "label": "タイトル",
+            "field": "title"
+        },
+        "258": {
+            "label": "請求月",
+            "field": "invoice_accounting_target_month",
+            "empty": "未設定"
+        },
+        "260": {
+            "label": "発注店舗名",
+            "field": "primary_store_name",
+            "empty": "未設定"
+        },
+        "22": {
+            "label": "合計費用",
+            "field": "total_cost",
+            "type": "currency"
+        }
+    },
+    "calculated_expense_table": {
+        "label": "合計費用",
+        "field": "total_cost",
+        "type": "currency",
+        "id": 22
+    }
+}

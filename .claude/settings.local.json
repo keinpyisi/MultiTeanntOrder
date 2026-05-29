@@ -1,0 +1,50 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(git checkout:*)",
+      "Bash(npm list:*)",
+      "Bash(find src/resources/views -name \"*.blade.php\" -type f -exec grep -l \"flex-shrink-0\" {})",
+      "Bash(find src/resources/views -name \"*.blade.php\" -type f -exec grep -l \"transform-gpu\" {})",
+      "Bash(find src/resources/views -name \"*.blade.php\" -type f -exec grep -l 'class=\"\"\"\"[^\"\"\"\"]*\\\\btransform\\\\b[^\"\"\"\"]*\"\"\"\"' {})",
+      "WebFetch(domain:evoworx.dev)",
+      "Bash(find src/resources/views -name \"*.blade.php\" -type f -exec grep -l \"outline-none\" {})",
+      "Bash(find src/resources/views -name \"*.blade.php\" -type f -exec grep -oh \"bg-opacity-[0-9]*\" {})",
+      "Bash(find src/resources/views -name \"*.blade.php\" -type f -exec grep -oh \"text-opacity-[0-9]*\" {})",
+      "Bash(find src/resources/views -name \"*.blade.php\" -type f -exec grep -oh \"border-opacity-[0-9]*\" {})",
+      "Bash(find src/resources/views -name \"*.blade.php\" -type f -exec grep -B1 \"bg-opacity-50\" {})",
+      "Bash(find src/resources/views -name \"*.blade.php\" -type f -exec grep -l \"bg-opacity-\" {})",
+      "Bash(perl -i -pe 's/<td class=\"\"text-right\"\" colspan=\"\"2\"\" style=\"\"padding: 0;\"\">/<td class=\"\"text-right\"\" style=\"\"padding: 2px; font-size: 6pt; overflow: hidden;\"\">/' \"src/tenant/fuji/layouts/template/Rental Template/request_form_template.blade.php\")",
+      "Bash(sed -i 's/\\\\.col-price { width: 25px; }/\\\\.col-price { width: 60px; }/' \"src/tenant/fuji/layouts/template/Rental Template/request_form_template.blade.php\")",
+      "Bash(sed -i 's/\\\\.col-location { width: 120px; }/\\\\.col-location { width: 100%; flex: 1; }/' \"src/tenant/fuji/layouts/template/Rental Template/request_form_template.blade.php\")",
+      "Bash(sed -n '157,162p' \"src/tenant/fuji/layouts/template/Rental Template/request_form_template.blade.php\")",
+      "Bash(sed -i 's/font-size: 6pt;/font-size: 9pt;/g' \"src/tenant/fuji/layouts/template/Rental Template/request_form_template.blade.php\")",
+      "Bash(sed -i '121,125s/font-size: 9pt;/font-size: 10pt;/' \"src/tenant/fuji/layouts/template/Rental Template/request_form_template.blade.php\")",
+      "Bash(sed -n '121,137p' \"src/tenant/fuji/layouts/template/Rental Template/request_form_template.blade.php\")",
+      "Bash(sed -i '/\\\\.col-category { width: 80px;/,/}/c\\\\    .col-category {\\\\n      width: 80px;\\\\n      line-height: 1.2;\\\\n      vertical-align: top;\\\\n    }' \"src/tenant/fuji/layouts/template/Rental Template/request_form_template.blade.php\")",
+      "Bash(sed -n '145,155p' \"src/tenant/fuji/layouts/template/Rental Template/request_form_template.blade.php\")",
+      "Bash(sed -i 's/end_date: endDate$/end_date: endDate,\\\\n                desired_start_date: desiredStartDate || product?.defined?.item_5,\\\\n                application_date: applicationDate || this.order?.created_at/' \"src/tenant/fuji/layouts/template/Rental Template/request_form_template.blade.php\")",
+      "Bash(sed -n '440,448p' \"src/tenant/fuji/layouts/template/Rental Template/request_form_template.blade.php\")",
+      "Bash(sed -i '420,456d' \"src/tenant/fuji/layouts/template/Rental Template/request_form_template.blade.php\")",
+      "Bash(sed -i '419r /tmp/clean_calc.txt' \"src/tenant/fuji/layouts/template/Rental Template/request_form_template.blade.php\")",
+      "Bash(sed -n '420,455p' \"src/tenant/fuji/layouts/template/Rental Template/request_form_template.blade.php\")",
+      "Bash(sed -i 's/x-init=\"\"$nextTick\\(async \\(\\) => { await this.preCalculateRentalAmounts\\(\\); this.renderAllBarcodes\\(\\); }\\)\"\"/x-init=\"\"init\"\"/g' \"src/tenant/fuji/layouts/template/Rental Template/request_form_template.blade.php\")",
+      "Bash(sed -n '192p' \"src/tenant/fuji/layouts/template/Rental Template/request_form_template.blade.php\")",
+      "Bash(perl -i -pe 's/x-init=\"\".*?\"\"\\(?=>\\)/x-init=\"\"init\\(\\)\"\"/' \"src/tenant/fuji/layouts/template/Rental Template/request_form_template.blade.php\")",
+      "Read(//c/Users/00071052/Documents/hatchuu/hatchuu_main/**)",
+      "Bash(xargs cat:*)",
+      "Bash(find /c/Users/00071052/Documents/hatchuu/hatchuu_main -path */tests/*OrderRepository* -name *.php)",
+      "Bash(php -l src/app/Http/Repositories/Tenant/Back/Json/OrderRepository.php)",
+      "Bash(python3 -m json.tool src/tenant/fuji/settings/order/order_status.json)",
+      "Bash(python3 -c \"import json; json.load\\(open\\(''tenant/fuji/settings/order/order_status.json''\\)\\); print\\(''✓ Fuji config is valid JSON''\\)\")",
+      "Bash(ls -lah /c/Users/00071052/Documents/hatchuu/hatchuu_main/f-order/*.md)",
+      "mcp__MCP_DOCKER__browser_snapshot",
+      "mcp__MCP_DOCKER__browser_navigate",
+      "Bash(grep -E \"\\\\.php$\")",
+      "Bash(docker-compose -f \"c:\\\\Users\\\\00071052\\\\Documents\\\\hatchuu\\\\hatchuu_main\\\\f-order\\\\f_order_docker\\\\docker-compose.yml\" exec -T app php artisan migrate:status --database=tenant)",
+      "Bash(find c:Users00071052Documentshatchuuhatchuu_mainf-order -name *import* -o -name *sample*)"
+    ],
+    "additionalDirectories": [
+      "\\tmp"
+    ]
+  }
+}

@@ -1,0 +1,26 @@
+id,dynamic_form_id,key,label,type,required,order,placeholder,help,width,options,rules,meta,created_at,updated_at,parent_field_id,role
+629,134,sec_basic,基本情報,section,False,10,NULL,NULL,full,NULL,NULL,"{""layout"": {""cols"": 2}, ""placement"": ""left""}",NULL,NULL,NULL,input
+630,134,sec_sizes,サイズ・枚数,section,False,20,NULL,NULL,full,NULL,NULL,"{""layout"": {""cols"": 2}, ""placement"": ""right""}",NULL,NULL,NULL,input
+631,134,title,タイトル,text,False,100,例: 夏季セールPOP,NULL,full,NULL,NULL,{},NULL,NULL,629,input
+632,134,department,使用部門,select,False,110,NULL,NULL,full,"[{""label"": ""青果"", ""value"": ""produce""}, {""label"": ""鮮魚"", ""value"": ""seafood""}, {""label"": ""精肉"", ""value"": ""meat""}, {""label"": ""惣菜"", ""value"": ""deli""}, {""label"": ""日配"", ""value"": ""daily""}, {""label"": ""グロサリー"", ""value"": ""grocery""}, {""label"": ""ベーカリー"", ""value"": ""bakery""}, {""label"": ""日用品"", ""value"": ""household""}, {""label"": ""ドラッグ"", ""value"": ""drug""}, {""label"": ""レジ・サービス"", ""value"": ""service""}]",NULL,"{""placeholder"": ""部門を選択""}",NULL,NULL,629,input
+633,134,design,デザイン,radio,False,120,NULL,NULL,full,"[{""label"": ""新規デザイン"", ""value"": ""new""}, {""label"": ""既存デザイン"", ""value"": ""existing""}]",NULL,"{""default"": ""new""}",NULL,NULL,629,input
+634,134,photo_usage,写真利用,radio,False,130,NULL,NULL,full,"[{""label"": ""写真利用あり"", ""value"": ""yes""}, {""label"": ""写真利用なし"", ""value"": ""none""}]",NULL,"{""default"": ""none""}",NULL,NULL,629,input
+635,134,delivery,納品形態,checkbox,False,140,NULL,NULL,full,"[""POP納品"", ""T@POP配信"", ""PDF納品"", ""定番商品として登録""]",NULL,NULL,NULL,NULL,629,input
+636,134,digital_send,電棚導入店舗への送り込み,radio,False,150,NULL,NULL,full,"[{""label"": ""送り込みあり"", ""value"": ""yes""}, {""label"": ""送り込みなし"", ""value"": ""no""}]",NULL,"{""default"": ""no""}",NULL,NULL,629,input
+637,134,pop_sizes,POPサイズ（1店舗の枚数）,checkbox,False,200,NULL,NULL,full,"[{""label"": ""B4"", ""value"": ""b4""}, {""label"": ""B5"", ""value"": ""b5""}, {""label"": ""B5H"", ""value"": ""b5h""}, {""label"": ""B8"", ""value"": ""b8""}, {""label"": ""B9T"", ""value"": ""b9t""}, {""label"": ""三ツ星POP B5"", ""value"": ""b5_star""}, {""label"": ""三ツ星POP B8"", ""value"": ""b8_star""}]",NULL,{},NULL,NULL,630,input
+638,134,qty_b4,NULL,number,False,210,NULL,NULL,1/3,NULL,NULL,"{""unit"": ""枚"", ""source"": ""pop_sizes"", ""pairWithLabel"": ""B4"", ""pairWithValue"": ""b4""}",NULL,NULL,630,input
+639,134,qty_b5,NULL,number,False,211,NULL,NULL,1/3,NULL,NULL,"{""unit"": ""枚"", ""source"": ""pop_sizes"", ""default"": 1, ""pairWithLabel"": ""B5"", ""pairWithValue"": ""b5""}",NULL,NULL,630,input
+640,134,qty_b5h,NULL,number,False,212,NULL,NULL,1/3,NULL,NULL,"{""unit"": ""枚"", ""source"": ""pop_sizes"", ""default"": 1, ""pairWithLabel"": ""B5H"", ""pairWithValue"": ""b5h""}",NULL,NULL,630,input
+641,134,qty_b8,NULL,number,False,213,NULL,NULL,1/3,NULL,NULL,"{""unit"": ""枚"", ""source"": ""pop_sizes"", ""pairWithLabel"": ""B8"", ""pairWithValue"": ""b8""}",NULL,NULL,630,input
+642,134,qty_b9t,NULL,number,False,214,NULL,NULL,1/3,NULL,NULL,"{""unit"": ""枚"", ""source"": ""pop_sizes"", ""pairWithLabel"": ""B9T"", ""pairWithValue"": ""b9t""}",NULL,NULL,630,input
+643,134,qty_b5_star,NULL,number,False,215,NULL,NULL,1/3,NULL,NULL,"{""unit"": ""枚"", ""source"": ""pop_sizes"", ""pairWithLabel"": ""三ツ星POP B5"", ""pairWithValue"": ""b5_star""}",NULL,NULL,630,input
+644,134,qty_b8_star,NULL,number,False,216,NULL,NULL,1/3,NULL,NULL,"{""unit"": ""枚"", ""source"": ""pop_sizes"", ""pairWithLabel"": ""三ツ星POP B8"", ""pairWithValue"": ""b8_star""}",NULL,NULL,630,input
+645,134,promo_items,販促物,checkbox,False,220,NULL,NULL,full,"[{""label"": ""ファシアW900×H150"", ""value"": ""facia""}, {""label"": ""棚帯（W300×H65）"", ""value"": ""shelf""}, {""label"": ""ポスターA3片面"", ""value"": ""poster_a3_single""}, {""label"": ""ポスターA3両面"", ""value"": ""poster_a3_double""}]",NULL,{},NULL,NULL,630,input
+646,134,qty_facia,NULL,number,False,221,NULL,NULL,1/3,NULL,NULL,"{""unit"": ""枚"", ""source"": ""promo_items"", ""pairWithLabel"": ""ファシアW900×H150"", ""pairWithValue"": ""facia""}",NULL,NULL,630,input
+647,134,qty_shelf,NULL,number,False,222,NULL,NULL,1/3,NULL,NULL,"{""unit"": ""枚"", ""source"": ""promo_items"", ""pairWithLabel"": ""棚帯（W300×H65）"", ""pairWithValue"": ""shelf""}",NULL,NULL,630,input
+648,134,qty_poster_a3_single,NULL,number,False,223,NULL,NULL,1/3,NULL,NULL,"{""unit"": ""枚"", ""source"": ""promo_items"", ""pairWithLabel"": ""ポスターA3片面"", ""pairWithValue"": ""poster_a3_single""}",NULL,NULL,630,input
+649,134,qty_poster_a3_double,NULL,number,False,224,NULL,NULL,1/3,NULL,NULL,"{""unit"": ""枚"", ""source"": ""promo_items"", ""pairWithLabel"": ""ポスターA3両面"", ""pairWithValue"": ""poster_a3_double""}",NULL,NULL,630,input
+650,134,desired_date,店着希望日,date,False,230,NULL,※原則、ご依頼日より15日以降の日付をご指定ください,full,NULL,NULL,NULL,NULL,NULL,630,input
+651,134,store_list,対象店舗リスト,file,False,240,NULL,NULL,full,NULL,NULL,"{""accept"": "".csv,.xlsx,.xls""}",NULL,NULL,630,input
+652,134,notes,その他・要望,textarea,False,400,その他の要望があれば入力してください,NULL,full,NULL,NULL,"{""rows"": 5, ""placement"": ""bottom""}",NULL,NULL,NULL,input
+653,134,notice,NULL,note,False,410,NULL,NULL,full,NULL,NULL,"{""content"": ""※ご依頼内容および時期によっては、ご希望の納期での対応が難しい場合がございます。その際は、別途ご連絡させていただきますので予めご了承ください。"", ""placement"": ""bottom""}",NULL,NULL,NULL,input

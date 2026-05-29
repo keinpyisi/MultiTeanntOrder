@@ -1,0 +1,9 @@
+{
+    "supplier_delivery_slip": false,
+    "supplier_delivery_service": false,
+    "supplier_delivery_time": false,
+    "hq_delivery_slip": false,
+    "hq_delivery_service": false,
+    "hq_delivery_time": false,
+    "order_price_policy": "fixed_at_cart"
+}

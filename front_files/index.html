@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>お店みえーる - スーパーマーケット購買管理システム</title>
+    <!-- Removed Alpine.js -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+
+        .customize-scrollbar::-webkit-scrollbar {
+            width: 4px;
+        }
+
+        .customize-scrollbar::-webkit-scrollbar-track {
+            background: transparent;
+        }
+
+        .customize-scrollbar::-webkit-scrollbar-thumb {
+            background: #e2e8f0;
+            border-radius: 10px;
+        }
+
+        .customize-scrollbar::-webkit-scrollbar-thumb:hover {
+            background: #cbd5e1;
+        }
+    </style>
+</head>
+
+<body class="bg-gray-50 h-screen overflow-hidden antialiased">
+    <div class="flex h-screen">
+        <!-- Sidebar -->
+        <div id="sidebar"
+            class="bg-white border-r border-gray-200 h-full flex flex-col transition-all duration-300 ease-in-out relative z-[60] w-72">
+            <!-- Toggle Button -->
+            <button id="sidebar-toggle"
+                class="absolute -right-3 top-12 z-[70] h-7 w-7 rounded-full border border-gray-200 bg-white text-gray-500 shadow flex items-center justify-center hover:text-gray-700 focus:outline-none">
+                <i id="sidebar-icon" class="fas fa-chevron-left text-[12px]"></i>
+            </button>
+
+            <!-- Brand -->
+            <div
+                class="sticky top-0 z-20 flex items-center gap-2 border-b border-gray-100 bg-white/95 px-3 py-3 backdrop-blur">
+                <div id="sidebar-header" class="flex items-center gap-2">
+                    <div class="grid h-9 w-9 place-items-center rounded-xl bg-emerald-600 text-white shadow-sm">
+                        <i class="fas fa-store"></i>
+                    </div>
+                    <div class="min-w-0 sidebar-text">
+                        <div class="truncate text-sm font-semibold leading-5 text-emerald-600">
+                            お店みえーる
+                        </div>
+                        <div class="text-xs text-gray-400">Dashboard</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Navigation -->
+            <nav class="flex-1 overflow-y-auto px-2 py-2">
+                <ul id="sidebar-menu" class="space-y-1">
+                    <!-- Menu Items injected by sidebar.js -->
+                </ul>
+            </nav>
+
+            <div class="border-t border-gray-100 px-3 py-3 text-center text-[11px] text-gray-400 sidebar-text">
+                © 2025 お店みえーる
+            </div>
+        </div>
+
+        <!-- Main Content -->
+        <div class="flex min-h-0 flex-1 flex-col overflow-hidden">
+            <!-- Header -->
+            <header class="h-16 border-b bg-white flex items-center justify-between px-4 shadow-sm z-10">
+                <div class="flex items-center gap-4">
+                    <h2 class="text-lg font-medium text-gray-800">株式会社XXX</h2>
+                </div>
+
+                <div class="flex items-center gap-4">
+                    <div class="relative">
+                        <button id="user-menu-btn"
+                            class="flex items-center gap-3 outline-none hover:bg-gray-50 p-2 rounded-lg transition">
+                            <div class="text-xs text-right hidden sm:block">
+                                <p class="font-medium text-gray-700">佐藤一郎</p>
+                                <p class="text-gray-500">東京店 店長</p>
+                            </div>
+                            <div
+                                class="w-9 h-9 bg-emerald-100 text-emerald-600 rounded-full flex items-center justify-center border border-emerald-200">
+                                <i class="fas fa-user text-sm"></i>
+                            </div>
+                        </button>
+                        <div id="user-menu-dropdown"
+                            class="absolute right-0 mt-2 w-48 bg-white rounded-xl shadow-lg border border-gray-100 py-1 ring-1 ring-black ring-opacity-5 hidden">
+                            <a href="#" class="flex items-center px-4 py-2 text-sm text-gray-700 hover:bg-gray-50">
+                                <i class="fas fa-sign-out-alt h-4 w-4 mr-2 text-gray-400"></i>
+                                ログアウト
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Main Content Area -->
+            <main class="min-h-0 flex-1 overflow-y-auto bg-gray-50 p-4 sm:p-6 lg:p-8">
+                <div class="container mx-auto space-y-6">
+
+                    <!-- Dashboard Toolbar -->
+                    <section
+                        class="rounded-md border border-gray-200 bg-white/90 p-4 shadow-sm flex flex-wrap items-center justify-between gap-4">
+                        <div>
+                            <h1 class="text-xl font-semibold text-gray-900">ダッシュボード</h1>
+                            <p class="text-xs text-gray-500">現在の状況のサマリー</p>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <button id="auto-refresh-btn"
+                                class="bg-emerald-600 text-white px-3.5 py-2 rounded-md hover:bg-emerald-700 transition flex items-center text-sm">
+                                <i id="auto-refresh-icon" class="fa fa-refresh mr-1.5"></i>
+                                <span id="auto-refresh-text">自動更新 OFF</span>
+                            </button>
+                            <button id="refresh-btn"
+                                class="border border-gray-300 bg-white text-gray-800 px-3.5 py-2 rounded-md hover:bg-gray-50 transition text-sm">
+                                <i class="fa fa-sync-alt mr-1"></i> 更新
+                            </button>
+                        </div>
+                    </section>
+
+                    <!-- Stat Cards -->
+                    <div id="stats-container" class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+                        <!-- Stats injected by dashboard.js -->
+                    </div>
+
+                    <div class="grid grid-cols-6 gap-4">
+                        <!-- Charts Area -->
+                        <div class="col-span-6 xl:col-span-4 grid gap-4">
+                            <!-- Chart 1 -->
+                            <div class="bg-white rounded-xl border border-gray-200 p-4 shadow-sm">
+                                <div class="mb-4 flex items-center justify-between">
+                                    <div>
+                                        <h3 class="text-base font-semibold text-gray-900">月間発注推移</h3>
+                                        <p class="text-xs text-gray-500">過去6ヶ月の発注データ</p>
+                                    </div>
+                                    <div class="flex gap-1">
+                                        <button
+                                            class="px-2 py-1 text-[11px] rounded bg-gray-100 text-gray-600 hover:bg-gray-200">Daily</button>
+                                        <button
+                                            class="px-2 py-1 text-[11px] rounded bg-emerald-600 text-white">Monthly</button>
+                                    </div>
+                                </div>
+                                <div
+                                    class="h-[250px] bg-gray-50 rounded flex items-center justify-center border border-dashed border-gray-200">
+                                    <div class="text-center text-gray-400">
+                                        <i class="fas fa-chart-area text-4xl mb-2"></i>
+                                        <p class="text-sm">Chart Placeholder</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Chart 2 -->
+                            <div class="bg-white rounded-xl border border-gray-200 p-4 shadow-sm">
+                                <div class="mb-4">
+                                    <h3 class="text-base font-semibold text-gray-900">経費使用状況</h3>
+                                    <p class="text-xs text-gray-500">部門別経費内訳</p>
+                                </div>
+                                <div
+                                    class="h-[250px] bg-gray-50 rounded flex items-center justify-center border border-dashed border-gray-200">
+                                    <div class="text-center text-gray-400">
+                                        <i class="fas fa-chart-pie text-4xl mb-2"></i>
+                                        <p class="text-sm">Chart Placeholder</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Side Panel (Online Users & Activity) -->
+                        <div class="col-span-6 xl:col-span-2 space-y-4">
+                            <!-- Online Users -->
+                            <div
+                                class="bg-white rounded-xl border border-gray-200 p-4 shadow-sm flex flex-col h-[300px]">
+                                <div class="mb-3 flex items-center justify-between">
+                                    <div>
+                                        <h3 class="text-base font-semibold text-gray-900">ログイン中のユーザー</h3>
+                                        <p class="text-xs text-gray-500">現在: <span id="online-users-count"
+                                                class="font-bold text-emerald-600">0</span>人</p>
+                                    </div>
+                                </div>
+                                <div id="online-users-container"
+                                    class="customize-scrollbar flex-1 overflow-y-auto space-y-2 pr-1">
+                                    <!-- Online users injected by dashboard.js -->
+                                </div>
+                            </div>
+
+                            <!-- Activity Log -->
+                            <div
+                                class="bg-white rounded-xl border border-gray-200 p-4 shadow-sm flex flex-col h-[300px]">
+                                <div class="mb-3">
+                                    <h3 class="text-base font-semibold text-gray-900">最近の活動</h3>
+                                    <p class="text-xs text-gray-500">システムログ</p>
+                                </div>
+                                <div id="activity-logs-container"
+                                    class="customize-scrollbar flex-1 overflow-y-auto space-y-3 pr-1">
+                                    <!-- Logs injected by dashboard.js -->
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="js/sidebar.js"></script>
+    <script src="js/dashboard.js"></script>
+</body>
+
+</html>

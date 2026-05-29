@@ -1,0 +1,191 @@
+{
+    "order_table_list_defined": [
+        {
+            "label": "注文ステータス",
+            "field": "order_has_status",
+            "type": "latest",
+            "textKey": "status.status",
+            "empty": "未設定",
+            "id": 38
+        },
+        {
+            "label": "発注番号",
+            "field": "order_no",
+            "id": 1
+        },
+        {
+            "label": "発注店舗名",
+            "field": "order_has_stores",
+            "type": "list",
+            "textKey": "store.store_official_name",
+            "split_list_into": 10,
+            "split_header_fmt": "",
+            "empty": "未設定",
+            "filterKey": "store_delivery",
+            "filterValue": false,
+            "id": 262
+        },
+        {
+            "label": "合計費用",
+            "field": "filtered_amount",
+            "type": "currency",
+            "id": 22
+        },
+        {
+            "label": "発注日時",
+            "field": "created_at",
+            "id": 2
+        },
+        {
+            "label": "登録ユーザー",
+            "field": "user.user_name",
+            "id": 47
+        }
+    ],
+    "order_product_table_list_defined": [
+        {
+            "label": "商品ID",
+            "field": "product.product_id",
+            "id": 0
+        },
+        {
+            "id": 10,
+            "label": "サプライヤー管理コード",
+            "field": "order.products",
+            "type": "first-match-by-id",
+            "matchKey": "product.product_id",
+            "valueKey": "defined.item_7",
+            "empty": "未設定"
+        },
+        {
+            "label": "発注業者名",
+            "field": "order.products",
+            "type": "first-match-by-id",
+            "matchKey": "product.product_id",
+            "valueKey": "supplier.supplier_name",
+            "empty": "-",
+            "id": 358
+        },
+        {
+            "label": "発注商品CD",
+            "field": "order.products",
+            "type": "first-match-by-id",
+            "matchKey": "product.product_id",
+            "valueKey": "product_cd",
+            "empty": "-",
+            "id": 2
+        },
+        {
+            "label": "発注商品名",
+            "field": "order.products",
+            "type": "first-match-by-id",
+            "matchKey": "product.product_id",
+            "valueKey": "product_name",
+            "empty": "-",
+            "id": 1
+        },
+        {
+            "label": "発注サイズ",
+            "field": "order.products",
+            "type": "first-match-by-id",
+            "matchKey": "product.product_id",
+            "valueKey": "size",
+            "empty": "-",
+            "id": 3
+        },
+        {
+            "label": "発注カテゴリ",
+            "field": "order.products",
+            "type": "first-match-by-id",
+            "matchKey": "product.product_id",
+            "valueKey": "category_name",
+            "empty": "-",
+            "id": 5
+        },
+        {
+            "label": "発注ロット数",
+            "field": "order.products",
+            "type": "first-match-by-id",
+            "matchKey": "product.product_id",
+            "valueKey": "lots",
+            "empty": "0",
+            "id": 4
+        },
+        {
+            "label": "ロット数",
+            "field": "lots",
+            "id": 16
+        },
+        {
+            "label": "発注数",
+            "field": "order.products",
+            "type": "first-match-by-id",
+            "matchKey": "product.product_id",
+            "valueKey": "quantity",
+            "format": "number",
+            "empty": "-",
+            "id": 353
+        },
+        {
+            "label": "発注単価",
+            "field": "order.products",
+            "type": "first-match-by-id",
+            "matchKey": "product.product_id",
+            "valueKey": "price",
+            "format": "currency",
+            "empty": "-",
+            "id": 352
+        },
+        {
+            "label": "小計（税抜）",
+            "field": "order.products",
+            "type": "first-match-by-id:calc-subtotal",
+            "matchKey": "product.product_id",
+            "qtyKey": "quantity",
+            "priceKey": "price",
+            "format": "currency",
+            "empty": "¥0",
+            "id": 354
+        },
+        {
+            "label": "希望納期",
+            "field": "order.products",
+            "type": "first-match-by-id",
+            "matchKey": "product.product_id",
+            "valueKey": "delivery_date",
+            "format": "date",
+            "empty": "未設定",
+            "id": 356
+        },
+        {
+            "label": "確定納期",
+            "field": "order.products",
+            "type": "first-match-by-id",
+            "matchKey": "product.product_id",
+            "valueKey": "confirmed_delivery_date",
+            "format": "date",
+            "empty": "未設定",
+            "id": 357
+        },
+        {
+            "label": "業者承認",
+            "field": "order.products",
+            "type": "first-match-by-id",
+            "matchKey": "product.product_id",
+            "valueKey": "supplier_confirmed",
+            "format": "bool",
+            "empty": "未設定",
+            "id": 8
+        },
+        {
+            "label": "店長承認",
+            "field": "order.products",
+            "type": "first-match-by-id",
+            "matchKey": "product.product_id",
+            "valueKey": "store_manager_confirmed",
+            "format": "bool",
+            "empty": "未設定",
+            "id": 6
+        }
+    ]
+}

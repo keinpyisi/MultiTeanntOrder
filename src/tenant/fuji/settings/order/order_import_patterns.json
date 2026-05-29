@@ -1,0 +1,842 @@
+{
+    "common_1_copy": {
+        "pattern_id": "common_1_copy",
+        "name": "デフォルト (コピー)",
+        "sheet": "発注取込",
+        "sample_file": "fuji\/imports\/orders\/発注登録フォーマット_v5.xlsm",
+        "sample_file_name": "発注登録フォーマット_v5.xlsm",
+        "start_row": "5",
+        "max_colnumber": "165",
+        "header_rows": [
+            2,
+            3
+        ],
+        "col": [
+            {
+                "name": "order_id",
+                "validation": "nullable|string",
+                "jp_name": "発注ID"
+            },
+            {
+                "name": "order_no",
+                "validation": "nullable|string",
+                "jp_name": "発注番号"
+            },
+            {
+                "name": "created_at",
+                "validation": "nullable|string",
+                "jp_name": "作成日時"
+            },
+            {
+                "name": "title",
+                "validation": "nullable|string",
+                "jp_name": "タイトル"
+            },
+            {
+                "name": "chirashi_sale_start_date",
+                "validation": "nullable|string",
+                "jp_name": "チラシ開始日"
+            },
+            {
+                "name": "chirashi_sale_end_date",
+                "validation": "nullable|string",
+                "jp_name": "チラシ終了日"
+            },
+            {
+                "name": "will_do_posting",
+                "validation": "nullable|string",
+                "jp_name": "ポスティング予定"
+            },
+            {
+                "name": "posting_delivery_start_date",
+                "validation": "nullable|string",
+                "jp_name": "ポスティング開始日"
+            },
+            {
+                "name": "posting_delivery_end_date",
+                "validation": "nullable|string",
+                "jp_name": "ポスティング終了日"
+            },
+            {
+                "name": "store_total_unit",
+                "validation": "nullable|string",
+                "jp_name": "店舗合計ユニット"
+            },
+            {
+                "name": "store_delivery_date",
+                "validation": "nullable|string",
+                "jp_name": "店舗配達日"
+            },
+            {
+                "name": "delivery_time_id",
+                "validation": "nullable|string",
+                "jp_name": "配達時間ID"
+            },
+            {
+                "name": "estimate_posting_cost",
+                "validation": "nullable|string",
+                "jp_name": "見積ポスティング費"
+            },
+            {
+                "name": "estimate_printing_cost",
+                "validation": "nullable|string",
+                "jp_name": "見積印刷費"
+            },
+            {
+                "name": "estimate_delivery_cost",
+                "validation": "nullable|string",
+                "jp_name": "見積配達費"
+            },
+            {
+                "name": "estimate_product_cost",
+                "validation": "nullable|string",
+                "jp_name": "見積商品合計費"
+            },
+            {
+                "name": "total_estimate_cost",
+                "validation": "nullable|string",
+                "jp_name": "見積合計費用"
+            },
+            {
+                "name": "posting_cost",
+                "validation": "nullable|string",
+                "jp_name": "実ポスティング費"
+            },
+            {
+                "name": "printing_cost",
+                "validation": "nullable|string",
+                "jp_name": "実印刷費"
+            },
+            {
+                "name": "delivery_cost",
+                "validation": "nullable|string",
+                "jp_name": "実配達費"
+            },
+            {
+                "name": "total_product_cost",
+                "validation": "nullable|string",
+                "jp_name": "実商品合計費"
+            },
+            {
+                "name": "total_tax",
+                "validation": "nullable|string",
+                "jp_name": "消費税"
+            },
+            {
+                "name": "filtered_amount",
+                "validation": "nullable|string",
+                "jp_name": "合計費用"
+            },
+            {
+                "name": "tax_tax_id",
+                "validation": "nullable|string",
+                "jp_name": "税ID"
+            },
+            {
+                "name": "data_register_end_date",
+                "validation": "nullable|string",
+                "jp_name": "締切日"
+            },
+            {
+                "name": "first_time_approval_date",
+                "validation": "nullable|string",
+                "jp_name": "初回承認日"
+            },
+            {
+                "name": "final_approval_date",
+                "validation": "nullable|string",
+                "jp_name": "最終承認日"
+            },
+            {
+                "name": "user_id",
+                "validation": "nullable|string",
+                "jp_name": "登録ユーザーID"
+            },
+            {
+                "name": "del_flag",
+                "validation": "nullable|string",
+                "jp_name": "削除フラグ"
+            },
+            {
+                "name": "updated_at",
+                "validation": "nullable|string",
+                "jp_name": "更新日時"
+            },
+            {
+                "name": "expense_category_expense_category_id",
+                "validation": "nullable|string",
+                "jp_name": "経費カテゴリID"
+            },
+            {
+                "name": "remarks",
+                "validation": "nullable|string",
+                "jp_name": "備考"
+            },
+            {
+                "name": "col_32",
+                "validation": "nullable|string",
+                "jp_name": "配達時間"
+            },
+            {
+                "name": "col_33",
+                "validation": "nullable|string",
+                "jp_name": "税率"
+            },
+            {
+                "name": "col_34",
+                "validation": "nullable|string",
+                "jp_name": "税名"
+            },
+            {
+                "name": "col_35",
+                "validation": "nullable|string",
+                "jp_name": "税削除フラグ"
+            },
+            {
+                "name": "col_36",
+                "validation": "nullable|string",
+                "jp_name": "経費カテゴリ"
+            },
+            {
+                "name": "order_has_status",
+                "validation": "nullable|string",
+                "jp_name": "注文ステータス"
+            },
+            {
+                "name": "order_has_stores",
+                "validation": "nullable|string",
+                "jp_name": "全店舗名"
+            },
+            {
+                "name": "order_has_stores",
+                "validation": "nullable|string",
+                "jp_name": "全店舗住所"
+            },
+            {
+                "name": "products",
+                "validation": "nullable|string",
+                "jp_name": "商品数"
+            },
+            {
+                "name": "approval_users",
+                "validation": "nullable|string",
+                "jp_name": "本部承認"
+            },
+            {
+                "name": "approval_users",
+                "validation": "nullable|string",
+                "jp_name": "店長承認"
+            },
+            {
+                "name": "approval_users",
+                "validation": "nullable|string",
+                "jp_name": "業者承認"
+            },
+            {
+                "name": "invoices",
+                "validation": "nullable|string",
+                "jp_name": "請求書コード"
+            },
+            {
+                "name": "invoices",
+                "validation": "nullable|string",
+                "jp_name": "伝票ID（商品）"
+            },
+            {
+                "name": "products",
+                "validation": "nullable|string",
+                "jp_name": "サプライヤー名前"
+            },
+            {
+                "name": "col_47",
+                "validation": "nullable|string",
+                "jp_name": "登録ユーザー"
+            },
+            {
+                "name": "order_has_stores_delivery",
+                "validation": "nullable|string",
+                "jp_name": "配達店舗名"
+            },
+            {
+                "name": "order_has_stores_delivery",
+                "validation": "nullable|string",
+                "jp_name": "配達店舗住所"
+            },
+            {
+                "name": "over_budget",
+                "validation": "nullable|string",
+                "jp_name": "予算越え"
+            },
+            {
+                "name": "limit_budget",
+                "validation": "nullable|string",
+                "jp_name": "予算限界超え"
+            },
+            {
+                "name": "invoices",
+                "validation": "nullable|string",
+                "jp_name": "請求日（自動）"
+            },
+            {
+                "name": "invoices",
+                "validation": "nullable|string",
+                "jp_name": "請求対象月（自動）"
+            },
+            {
+                "name": "invoices",
+                "validation": "nullable|string",
+                "jp_name": "締日（自動）"
+            },
+            {
+                "name": "invoices",
+                "validation": "nullable|string",
+                "jp_name": "請求ルール（自動）"
+            },
+            {
+                "name": "invoices",
+                "validation": "nullable|string",
+                "jp_name": "計上日（自動）"
+            },
+            {
+                "name": "invoices",
+                "validation": "nullable|string",
+                "jp_name": "計上対象月（自動）"
+            },
+            {
+                "name": "invoices",
+                "validation": "nullable|string",
+                "jp_name": "計上締日（自動）"
+            },
+            {
+                "name": "invoices",
+                "validation": "nullable|string",
+                "jp_name": "計上ルール（自動）"
+            },
+            {
+                "name": "order_has_stores",
+                "validation": "nullable|string",
+                "jp_name": "発注店舗名"
+            },
+            {
+                "name": "order_has_stores",
+                "validation": "nullable|string",
+                "jp_name": "発注店舗住所"
+            },
+            {
+                "name": "order_has_stores",
+                "validation": "nullable|string",
+                "jp_name": "納品店舗名"
+            },
+            {
+                "name": "order_has_stores",
+                "validation": "nullable|string",
+                "jp_name": "納品店舗住所"
+            },
+            {
+                "name": "product_main_category_id",
+                "validation": "nullable|string",
+                "jp_name": "商品大カテゴリーID"
+            },
+            {
+                "name": "tenantDefine.item_1",
+                "validation": "nullable|string",
+                "jp_name": "発注担当者（部署名）"
+            },
+            {
+                "name": "tenantDefine.item_2",
+                "validation": "nullable|string",
+                "jp_name": "発注担当者（氏名）"
+            },
+            {
+                "name": "tenantDefine.item_3",
+                "validation": "nullable|string",
+                "jp_name": "注文項目（item_3）"
+            },
+            {
+                "name": "tenantDefine.item_4",
+                "validation": "nullable|string",
+                "jp_name": "注文項目（item_4）"
+            },
+            {
+                "name": "tenantDefine.item_5",
+                "validation": "nullable|string",
+                "jp_name": "注文項目（item_5）"
+            },
+            {
+                "name": "tenantDefine.item_6",
+                "validation": "nullable|string",
+                "jp_name": "注文項目（item_6）"
+            },
+            {
+                "name": "tenantDefine.item_7",
+                "validation": "nullable|string",
+                "jp_name": "注文項目（item_7）"
+            },
+            {
+                "name": "tenantDefine.item_8",
+                "validation": "nullable|string",
+                "jp_name": "注文項目（item_8）"
+            },
+            {
+                "name": "tenantDefine.item_9",
+                "validation": "nullable|string",
+                "jp_name": "注文項目（item_9）"
+            },
+            {
+                "name": "tenantDefine.item_10",
+                "validation": "nullable|string",
+                "jp_name": "注文項目（item_10）"
+            },
+            {
+                "name": "tenantDefine.item_11",
+                "validation": "nullable|string",
+                "jp_name": "注文項目（item_11）"
+            },
+            {
+                "name": "tenantDefine.item_12",
+                "validation": "nullable|string",
+                "jp_name": "注文項目（item_12）"
+            },
+            {
+                "name": "tenantDefine.item_13",
+                "validation": "nullable|string",
+                "jp_name": "注文項目（item_13）"
+            },
+            {
+                "name": "tenantDefine.item_14",
+                "validation": "nullable|string",
+                "jp_name": "注文項目（item_14）"
+            },
+            {
+                "name": "tenantDefine.item_15",
+                "validation": "nullable|string",
+                "jp_name": "注文項目（item_15）"
+            },
+            {
+                "name": "tenantDefine.item_16",
+                "validation": "nullable|string",
+                "jp_name": "注文項目（item_16）"
+            },
+            {
+                "name": "tenantDefine.item_17",
+                "validation": "nullable|string",
+                "jp_name": "注文項目（item_17）"
+            },
+            {
+                "name": "tenantDefine.item_18",
+                "validation": "nullable|string",
+                "jp_name": "注文項目（item_18）"
+            },
+            {
+                "name": "tenantDefine.item_19",
+                "validation": "nullable|string",
+                "jp_name": "注文項目（item_19）"
+            },
+            {
+                "name": "tenantDefine.item_20",
+                "validation": "nullable|string",
+                "jp_name": "注文項目（item_20）"
+            },
+            {
+                "name": "tenantDefine.item_21",
+                "validation": "nullable|string",
+                "jp_name": "注文項目（item_21）"
+            },
+            {
+                "name": "tenantDefine.item_22",
+                "validation": "nullable|string",
+                "jp_name": "注文項目（item_22）"
+            },
+            {
+                "name": "tenantDefine.item_23",
+                "validation": "nullable|string",
+                "jp_name": "注文項目（item_23）"
+            },
+            {
+                "name": "tenantDefine.item_24",
+                "validation": "nullable|string",
+                "jp_name": "注文項目（item_24）"
+            },
+            {
+                "name": "tenantDefine.item_25",
+                "validation": "nullable|string",
+                "jp_name": "注文項目（item_25）"
+            },
+            {
+                "name": "tenantDefine.item_26",
+                "validation": "nullable|string",
+                "jp_name": "注文項目（item_26）"
+            },
+            {
+                "name": "tenantDefine.item_27",
+                "validation": "nullable|string",
+                "jp_name": "注文項目（item_27）"
+            },
+            {
+                "name": "tenantDefine.item_28",
+                "validation": "nullable|string",
+                "jp_name": "注文項目（item_28）"
+            },
+            {
+                "name": "tenantDefine.item_29",
+                "validation": "nullable|string",
+                "jp_name": "注文項目（item_29）"
+            },
+            {
+                "name": "tenantDefine.item_30",
+                "validation": "nullable|string",
+                "jp_name": "注文項目（item_30）"
+            },
+            {
+                "name": "tenantDefine.item_31",
+                "validation": "nullable|string",
+                "jp_name": "注文項目（item_31）"
+            },
+            {
+                "name": "tenantDefine.item_32",
+                "validation": "nullable|string",
+                "jp_name": "注文項目（item_32）"
+            },
+            {
+                "name": "tenantDefine.item_33",
+                "validation": "nullable|string",
+                "jp_name": "注文項目（item_33）"
+            },
+            {
+                "name": "tenantDefine.item_34",
+                "validation": "nullable|string",
+                "jp_name": "注文項目（item_34）"
+            },
+            {
+                "name": "tenantDefine.item_35",
+                "validation": "nullable|string",
+                "jp_name": "注文項目（item_35）"
+            },
+            {
+                "name": "tenantDefine.item_36",
+                "validation": "nullable|string",
+                "jp_name": "注文項目（item_36）"
+            },
+            {
+                "name": "tenantDefine.item_37",
+                "validation": "nullable|string",
+                "jp_name": "注文項目（item_37）"
+            },
+            {
+                "name": "tenantDefine.item_38",
+                "validation": "nullable|string",
+                "jp_name": "注文項目（item_38）"
+            },
+            {
+                "name": "tenantDefine.item_39",
+                "validation": "nullable|string",
+                "jp_name": "注文項目（item_39）"
+            },
+            {
+                "name": "tenantDefine.item_40",
+                "validation": "nullable|string",
+                "jp_name": "注文項目（item_40）"
+            },
+            {
+                "name": "tenantDefine.item_41",
+                "validation": "nullable|string",
+                "jp_name": "注文項目（item_41）"
+            },
+            {
+                "name": "tenantDefine.item_42",
+                "validation": "nullable|string",
+                "jp_name": "注文項目（item_42）"
+            },
+            {
+                "name": "tenantDefine.item_43",
+                "validation": "nullable|string",
+                "jp_name": "注文項目（item_43）"
+            },
+            {
+                "name": "tenantDefine.item_44",
+                "validation": "nullable|string",
+                "jp_name": "注文項目（item_44）"
+            },
+            {
+                "name": "tenantDefine.item_45",
+                "validation": "nullable|string",
+                "jp_name": "注文項目（item_45）"
+            },
+            {
+                "name": "tenantDefine.item_46",
+                "validation": "nullable|string",
+                "jp_name": "注文項目（item_46）"
+            },
+            {
+                "name": "tenantDefine.item_47",
+                "validation": "nullable|string",
+                "jp_name": "注文項目（item_47）"
+            },
+            {
+                "name": "tenantDefine.item_48",
+                "validation": "nullable|string",
+                "jp_name": "注文項目（item_48）"
+            },
+            {
+                "name": "tenantDefine.item_49",
+                "validation": "nullable|string",
+                "jp_name": "注文項目（item_49）"
+            },
+            {
+                "name": "tenantDefine.item_50",
+                "validation": "nullable|string",
+                "jp_name": "注文項目（item_50）"
+            },
+            {
+                "name": "tenantDefine.item_51",
+                "validation": "nullable|string",
+                "jp_name": "注文項目（item_51）"
+            },
+            {
+                "name": "tenantDefine.item_52",
+                "validation": "nullable|string",
+                "jp_name": "注文項目（item_52）"
+            },
+            {
+                "name": "tenantDefine.item_53",
+                "validation": "nullable|string",
+                "jp_name": "注文項目（item_53）"
+            },
+            {
+                "name": "tenantDefine.item_54",
+                "validation": "nullable|string",
+                "jp_name": "注文項目（item_54）"
+            },
+            {
+                "name": "tenantDefine.item_55",
+                "validation": "nullable|string",
+                "jp_name": "注文項目（item_55）"
+            },
+            {
+                "name": "tenantDefine.item_56",
+                "validation": "nullable|string",
+                "jp_name": "注文項目（item_56）"
+            },
+            {
+                "name": "tenantDefine.item_57",
+                "validation": "nullable|string",
+                "jp_name": "注文項目（item_57）"
+            },
+            {
+                "name": "tenantDefine.item_58",
+                "validation": "nullable|string",
+                "jp_name": "注文項目（item_58）"
+            },
+            {
+                "name": "tenantDefine.item_59",
+                "validation": "nullable|string",
+                "jp_name": "注文項目（item_59）"
+            },
+            {
+                "name": "tenantDefine.item_60",
+                "validation": "nullable|string",
+                "jp_name": "注文項目（item_60）"
+            },
+            {
+                "name": "tenantDefine.item_61",
+                "validation": "nullable|string",
+                "jp_name": "注文項目（item_61）"
+            },
+            {
+                "name": "tenantDefine.item_62",
+                "validation": "nullable|string",
+                "jp_name": "注文項目（item_62）"
+            },
+            {
+                "name": "tenantDefine.item_63",
+                "validation": "nullable|string",
+                "jp_name": "注文項目（item_63）"
+            },
+            {
+                "name": "tenantDefine.item_64",
+                "validation": "nullable|string",
+                "jp_name": "注文項目（item_64）"
+            },
+            {
+                "name": "tenantDefine.item_65",
+                "validation": "nullable|string",
+                "jp_name": "注文項目（item_65）"
+            },
+            {
+                "name": "tenantDefine.item_66",
+                "validation": "nullable|string",
+                "jp_name": "注文項目（item_66）"
+            },
+            {
+                "name": "tenantDefine.item_67",
+                "validation": "nullable|string",
+                "jp_name": "注文項目（item_67）"
+            },
+            {
+                "name": "tenantDefine.item_68",
+                "validation": "nullable|string",
+                "jp_name": "注文項目（item_68）"
+            },
+            {
+                "name": "tenantDefine.item_69",
+                "validation": "nullable|string",
+                "jp_name": "注文項目（item_69）"
+            },
+            {
+                "name": "tenantDefine.item_70",
+                "validation": "nullable|string",
+                "jp_name": "注文項目（item_70）"
+            },
+            {
+                "name": "tenantDefine.item_71",
+                "validation": "nullable|string",
+                "jp_name": "注文項目（item_71）"
+            },
+            {
+                "name": "tenantDefine.item_72",
+                "validation": "nullable|string",
+                "jp_name": "注文項目（item_72）"
+            },
+            {
+                "name": "tenantDefine.item_73",
+                "validation": "nullable|string",
+                "jp_name": "注文項目（item_73）"
+            },
+            {
+                "name": "tenantDefine.item_74",
+                "validation": "nullable|string",
+                "jp_name": "注文項目（item_74）"
+            },
+            {
+                "name": "tenantDefine.item_75",
+                "validation": "nullable|string",
+                "jp_name": "注文項目（item_75）"
+            },
+            {
+                "name": "tenantDefine.item_76",
+                "validation": "nullable|string",
+                "jp_name": "注文項目（item_76）"
+            },
+            {
+                "name": "tenantDefine.item_77",
+                "validation": "nullable|string",
+                "jp_name": "注文項目（item_77）"
+            },
+            {
+                "name": "tenantDefine.item_78",
+                "validation": "nullable|string",
+                "jp_name": "注文項目（item_78）"
+            },
+            {
+                "name": "tenantDefine.item_79",
+                "validation": "nullable|string",
+                "jp_name": "注文項目（item_79）"
+            },
+            {
+                "name": "tenantDefine.item_80",
+                "validation": "nullable|string",
+                "jp_name": "注文項目（item_80）"
+            },
+            {
+                "name": "tenantDefine.item_81",
+                "validation": "nullable|string",
+                "jp_name": "注文項目（item_81）"
+            },
+            {
+                "name": "tenantDefine.item_82",
+                "validation": "nullable|string",
+                "jp_name": "注文項目（item_82）"
+            },
+            {
+                "name": "tenantDefine.item_83",
+                "validation": "nullable|string",
+                "jp_name": "注文項目（item_83）"
+            },
+            {
+                "name": "tenantDefine.item_84",
+                "validation": "nullable|string",
+                "jp_name": "注文項目（item_84）"
+            },
+            {
+                "name": "tenantDefine.item_85",
+                "validation": "nullable|string",
+                "jp_name": "注文項目（item_85）"
+            },
+            {
+                "name": "tenantDefine.item_86",
+                "validation": "nullable|string",
+                "jp_name": "注文項目（item_86）"
+            },
+            {
+                "name": "tenantDefine.item_87",
+                "validation": "nullable|string",
+                "jp_name": "注文項目（item_87）"
+            },
+            {
+                "name": "tenantDefine.item_88",
+                "validation": "nullable|string",
+                "jp_name": "注文項目（item_88）"
+            },
+            {
+                "name": "tenantDefine.item_89",
+                "validation": "nullable|string",
+                "jp_name": "注文項目（item_89）"
+            },
+            {
+                "name": "tenantDefine.item_90",
+                "validation": "nullable|string",
+                "jp_name": "注文項目（item_90）"
+            },
+            {
+                "name": "tenantDefine.item_91",
+                "validation": "nullable|string",
+                "jp_name": "注文項目（item_91）"
+            },
+            {
+                "name": "tenantDefine.item_92",
+                "validation": "nullable|string",
+                "jp_name": "注文項目（item_92）"
+            },
+            {
+                "name": "tenantDefine.item_93",
+                "validation": "nullable|string",
+                "jp_name": "注文項目（item_93）"
+            },
+            {
+                "name": "tenantDefine.item_94",
+                "validation": "nullable|string",
+                "jp_name": "注文項目（item_94）"
+            },
+            {
+                "name": "tenantDefine.item_95",
+                "validation": "nullable|string",
+                "jp_name": "注文項目（item_95）"
+            },
+            {
+                "name": "tenantDefine.item_96",
+                "validation": "nullable|string",
+                "jp_name": "注文項目（item_96）"
+            },
+            {
+                "name": "tenantDefine.item_97",
+                "validation": "nullable|string",
+                "jp_name": "注文項目（item_97）"
+            },
+            {
+                "name": "tenantDefine.item_98",
+                "validation": "nullable|string",
+                "jp_name": "注文項目（item_98）"
+            },
+            {
+                "name": "tenantDefine.item_99",
+                "validation": "nullable|string",
+                "jp_name": "注文項目（item_99）"
+            },
+            {
+                "name": "tenantDefine.item_100",
+                "validation": "nullable|string",
+                "jp_name": "注文項目（item_100）"
+            }
+        ]
+    }
+}

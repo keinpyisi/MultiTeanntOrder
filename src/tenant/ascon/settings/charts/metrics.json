@@ -1,0 +1,38 @@
+[
+    {
+        "label": "発注件数の推移",
+        "keys": "order_volume",
+        "description": "日・週・月ごとの発注数の推移",
+        "type": "line",
+        "duration": "daily",
+        "permission": [
+            "(グラフ)発注件数の推移",
+            "管理者",
+            "サプライヤー"
+        ]
+    },
+    {
+        "label": "コスト内訳の推移",
+        "keys": "cost_breakdown",
+        "description": "カテゴリ別や日付別のコスト内訳",
+        "type": "bar",
+        "duration": "daily",
+        "permission": [
+            "(グラフ)コスト内訳の推移",
+            "管理者",
+            "サプライヤー"
+        ]
+    },
+    {
+        "label": "ステータス別の注文数",
+        "keys": "orders_by_status",
+        "description": "最新ステータス別の注文件数",
+        "type": "pie",
+        "duration": "daily",
+        "permission": [
+            "(グラフ)ステータス別の注文数",
+            "管理者",
+            "サプライヤー"
+        ]
+    }
+]

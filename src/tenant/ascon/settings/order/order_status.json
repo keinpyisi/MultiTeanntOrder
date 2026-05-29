@@ -1,0 +1,153 @@
+{
+    "order_table_list_defined": [
+        {
+            "label": "注文ステータス",
+            "field": "order_has_status",
+            "type": "latest",
+            "textKey": "status.status",
+            "empty": "未設定",
+            "id": 38
+        },
+        {
+            "label": "発注番号",
+            "field": "order_no",
+            "id": 1
+        },
+        {
+            "label": "発注店舗名",
+            "field": "order_has_stores",
+            "type": "list",
+            "textKey": "store.store_official_name",
+            "split_list_into": 10,
+            "split_header_fmt": "",
+            "empty": "未設定",
+            "filterKey": "store_delivery",
+            "filterValue": false,
+            "id": 262
+        },
+        {
+            "label": "合計費用",
+            "field": "filtered_amount",
+            "type": "currency",
+            "id": 22
+        },
+        {
+            "label": "発注日時",
+            "field": "created_at",
+            "id": 2
+        },
+        {
+            "label": "登録ユーザー",
+            "field": "user.user_name",
+            "id": 47
+        }
+    ],
+    "order_product_table_list_defined": [
+        {
+            "label": "商品ID",
+            "field": "product_product_id",
+            "empty": "-",
+            "id": 0
+        },
+        {
+            "label": "発注業者名",
+            "field": "supplier_name",
+            "empty": "-",
+            "id": 151
+        },
+        {
+            "label": "発注商品CD",
+            "field": "product_cd",
+            "empty": "-",
+            "id": 150
+        },
+        {
+            "label": "発注商品名",
+            "field": "product_name",
+            "empty": "-",
+            "id": 149
+        },
+        {
+            "label": "サイズ",
+            "field": "product.size",
+            "empty": "-",
+            "id": 4
+        },
+        {
+            "label": "ロット数",
+            "field": "product.lots",
+            "empty": "-",
+            "id": 6
+        },
+        {
+            "label": "発注単価",
+            "field": "price",
+            "format": "currency",
+            "empty": "-",
+            "id": 142
+        },
+        {
+            "label": "発注数",
+            "field": "quantity",
+            "format": "number",
+            "empty": "-",
+            "id": 143
+        },
+        {
+            "label": "小計（税抜）",
+            "field": "price",
+            "type": "calc-subtotal-with-tax",
+            "qtyField": "quantity",
+            "priceField": "price",
+            "taxRate": 0,
+            "round": "floor",
+            "precision": 0,
+            "format": "currency",
+            "empty": "¥0",
+            "id": 145
+        },
+        {
+            "label": "希望納期",
+            "field": "delivery_date",
+            "format": "date",
+            "empty": "未設定",
+            "id": 146
+        },
+        {
+            "label": "注文商品定義（item_1）",
+            "field": "defined.item_1",
+            "empty": "-",
+            "id": 152
+        },
+        {
+            "label": "注文商品定義（item_2）",
+            "field": "defined.item_2",
+            "empty": "-",
+            "id": 153
+        },
+        {
+            "label": "注文商品定義（item_3）",
+            "field": "defined.item_3",
+            "empty": "-",
+            "id": 154
+        },
+        {
+            "label": "注文商品定義（item_4）",
+            "field": "defined.item_4",
+            "empty": "-",
+            "id": 155
+        },
+        {
+            "label": "注文商品定義（item_5）",
+            "field": "defined.item_5",
+            "empty": "-",
+            "id": 156
+        },
+        {
+            "label": "注文商品定義（item_6）",
+            "field": "defined.item_6",
+            "empty": "-",
+            "id": 157
+        }
+    ]
+}

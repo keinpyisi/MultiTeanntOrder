@@ -1,0 +1,29 @@
+{
+    "client_name": "フジ",
+    "logo": "fuji\/logo\/logo.png",
+    "account_name": "fuji",
+    "domain": "fuji",
+    "database": "fuji",
+    "tenent_unique_key": "34e41b5d-f8dc-4f0d-a857-2d94c2993aa7",
+    "tenant_color": "bg-emerald-800",
+    "brand_primary": "bg-emerald-800",
+    "ui_header_bg": "bg-emerald-800",
+    "tax": {
+        "tax_id": 1,
+        "tax_name": "消費税",
+        "tax_percentage": 0,
+        "updated_at": "2025-12-08 19:39:01"
+    },
+    "default_tax": {
+        "tax_id": 1,
+        "tax_name": "消費税",
+        "tax_percentage": 0,
+        "tax_type": "inclusive",
+        "rounding_mode": "floor",
+        "rounding_unit": 1,
+        "apply_scope": "line",
+        "updated_at": "2026-01-15 13:29:48"
+    },
+    "status_success": "bg-green-800",
+    "basic_auth": false
+}
